@@ -3,12 +3,29 @@
 import { useState, useEffect } from 'react'
 import { Search, Heart, User, X, Grid2X2 } from 'lucide-react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'motion/react'
 import { MegaMenu } from './mega-menu'
+import type { AccountUser, CategorySummary, ProductSummary } from '@/lib/server/types'
+import type { CollectionKindValue } from '@/lib/shared/catalog'
 
-export function Header() {
+type HeaderProps = {
+  categories: CategorySummary[]
+  collections: Array<{
+    id: string
+    slug: string
+    kind: CollectionKindValue
+    title: string
+  }>
+  featuredProduct: ProductSummary | null
+  currentUser: AccountUser | null
+}
+
+export function Header({ categories, collections, featuredProduct, currentUser }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false)
+  const pathname = usePathname()
+  const isHomePage = pathname === '/'
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,16 +35,18 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  const useSolidHeader = !isHomePage || isScrolled || isMegaMenuOpen
+
   return (
     <>
       <header
-        className={`fixed top-8 left-0 right-0 z-40 transition-all duration-300 ${
-          isScrolled || isMegaMenuOpen
-            ? 'bg-black/90 backdrop-blur-md text-white py-4 -mt-8'
-            : 'bg-transparent text-white py-6'
+        className={`fixed left-0 right-0 top-[var(--announcement-height)] z-40 transition-all duration-300 ${
+          useSolidHeader
+            ? 'bg-black/92 backdrop-blur-md text-white'
+            : 'bg-transparent text-white'
         }`}
       >
-        <div className="max-w-[1600px] mx-auto px-6 flex items-center justify-between relative">
+        <div className="mx-auto flex min-h-[var(--site-header-height)] max-w-[1600px] items-center justify-between px-6 relative">
           <div className="flex items-center">
             <button
               onClick={() => setIsMegaMenuOpen(!isMegaMenuOpen)}
@@ -46,23 +65,37 @@ export function Header() {
           </Link>
 
           <div className="flex items-center gap-3">
-            <button className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors backdrop-blur-sm">
+            <Link
+              href="/search"
+              className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors backdrop-blur-sm"
+            >
               <Search size={18} />
-            </button>
-            <button className="flex items-center gap-2 bg-white/10 hover:bg-white/20 transition-colors rounded-full px-4 py-2 text-sm font-medium backdrop-blur-sm">
+            </Link>
+            <Link
+              href="/account"
+              className="flex max-w-[180px] items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium backdrop-blur-sm transition-colors hover:bg-white/20"
+            >
               <User size={16} />
-              <span>Account</span>
-            </button>
-            <button className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors backdrop-blur-sm">
+              <span className="truncate">{currentUser?.displayName ?? 'Account'}</span>
+            </Link>
+            <Link
+              href="/wishlist"
+              className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors backdrop-blur-sm"
+            >
               <Heart size={18} />
-            </button>
+            </Link>
           </div>
         </div>
       </header>
       
       <AnimatePresence>
         {isMegaMenuOpen && (
-          <MegaMenu onClose={() => setIsMegaMenuOpen(false)} />
+          <MegaMenu
+            categories={categories}
+            collections={collections}
+            featuredProduct={featuredProduct}
+            onClose={() => setIsMegaMenuOpen(false)}
+          />
         )}
       </AnimatePresence>
     </>

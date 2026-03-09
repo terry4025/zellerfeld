@@ -12,6 +12,7 @@ type HeroCarouselProps = {
 export function HeroCarousel({ slides }: HeroCarouselProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true })
   const [selectedIndex, setSelectedIndex] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
   const progressRefs = useRef<(HTMLDivElement | null)[]>([])
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([])
 
@@ -26,7 +27,9 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
         if (video) {
           if (i === index) {
             video.currentTime = 0
-            video.play().catch(e => console.error("Playback failed", e))
+            if (!isPaused) {
+              video.play().catch(e => console.error("Playback failed", e))
+            }
           } else {
             video.pause()
           }
@@ -36,7 +39,24 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
 
     handleSelect()
     emblaApi.on('select', handleSelect)
-  }, [emblaApi, slides])
+    return () => {
+      emblaApi.off('select', handleSelect)
+    }
+  }, [emblaApi, isPaused, slides])
+
+  useEffect(() => {
+    const activeVideo = videoRefs.current[selectedIndex]
+
+    if (!activeVideo) {
+      return
+    }
+
+    if (isPaused) {
+      activeVideo.pause()
+    } else {
+      activeVideo.play().catch((error) => console.error("Playback failed", error))
+    }
+  }, [isPaused, selectedIndex])
 
   useEffect(() => {
     if (!slides.length) return
@@ -46,7 +66,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
       const video = videoRefs.current[selectedIndex];
       const progressBar = progressRefs.current[selectedIndex];
 
-      if (video && progressBar && video.duration) {
+      if (!isPaused && video && progressBar && video.duration) {
         const percentage = (video.currentTime / video.duration) * 100;
         progressBar.style.width = `${percentage}%`;
       }
@@ -64,10 +84,10 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
     animationFrameId = requestAnimationFrame(updateProgress);
 
     return () => cancelAnimationFrame(animationFrameId);
-  }, [selectedIndex, slides.length]);
+  }, [isPaused, selectedIndex, slides.length]);
 
   const handleVideoEnd = () => {
-    if (emblaApi) {
+    if (emblaApi && !isPaused) {
       emblaApi.scrollNext()
     }
   }
@@ -161,11 +181,22 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
               </div>
             </div>
           ))}
-          <button className="w-8 h-8 flex items-center justify-center text-white/50 hover:text-white transition-colors ml-4 shrink-0">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="2" y="2" width="3" height="10" fill="currentColor" />
-              <rect x="9" y="2" width="3" height="10" fill="currentColor" />
-            </svg>
+          <button
+            type="button"
+            onClick={() => setIsPaused((current) => !current)}
+            className="w-8 h-8 flex items-center justify-center text-white/50 hover:text-white transition-colors ml-4 shrink-0"
+            aria-label={isPaused ? 'Resume hero video' : 'Pause hero video'}
+          >
+            {isPaused ? (
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 2.5L11 7L3 11.5V2.5Z" fill="currentColor" />
+              </svg>
+            ) : (
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="3" height="10" fill="currentColor" />
+                <rect x="9" y="2" width="3" height="10" fill="currentColor" />
+              </svg>
+            )}
           </button>
         </div>
       </div>

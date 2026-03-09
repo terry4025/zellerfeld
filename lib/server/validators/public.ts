@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { catalogSearchQuerySchema } from "@/lib/shared/search";
+
 export const productListQuerySchema = z.object({
   collection: z.string().trim().min(1).optional(),
   category: z.string().trim().min(1).optional(),
@@ -15,3 +17,5 @@ export const slugParamSchema = z.object({
 export const newsletterSubscriptionSchema = z.object({
   email: z.string().trim().email().max(320),
 });
+
+export { catalogSearchQuerySchema };

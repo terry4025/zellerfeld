@@ -1,5 +1,8 @@
+'use client'
+
 import Link from 'next/link'
 import React from 'react'
+import { motion, useReducedMotion } from 'motion/react'
 import type { CategorySummary } from '@/lib/server/types'
 
 const SneakerSVG = () => (
@@ -85,6 +88,8 @@ type BrowseByCategoriesProps = {
 }
 
 export function BrowseByCategories({ categories }: BrowseByCategoriesProps) {
+  const shouldReduceMotion = useReducedMotion()
+
   if (!categories.length) {
     return (
       <section className="py-24 px-6 max-w-[1600px] mx-auto bg-[#E6E6E6]">
@@ -107,24 +112,31 @@ export function BrowseByCategories({ categories }: BrowseByCategoriesProps) {
               key={category.id}
               href={category.href}
               aria-label={`Browse ${category.name} category`}
-              className="relative bg-[#F3F4F6] rounded-xl aspect-square overflow-hidden cursor-pointer group hover:shadow-lg transition-all duration-300"
-              style={{
-                backgroundImage: `repeating-linear-gradient(
-                  to bottom,
-                  transparent,
-                  transparent calc(25% - 1px),
-                  #D1D5DB calc(25% - 1px),
-                  #D1D5DB 25%
-                )`
-              }}
+              className="block"
             >
-              <h3 className="absolute top-4 left-4 text-sm font-bold text-gray-900 z-10">{category.name}</h3>
+              <motion.div
+                className="group relative aspect-square cursor-pointer overflow-hidden rounded-xl bg-[#F3F4F6] transition-all duration-300 hover:shadow-lg"
+                style={{
+                  backgroundImage: `repeating-linear-gradient(
+                    to bottom,
+                    transparent,
+                    transparent calc(25% - 1px),
+                    #D1D5DB calc(25% - 1px),
+                    #D1D5DB 25%
+                  )`
+                }}
+                whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <h3 className="absolute left-4 top-4 z-10 text-sm font-bold text-gray-900">{category.name}</h3>
 
-              <div className="absolute inset-x-0 bottom-6 flex justify-center items-end w-full mx-auto h-[60%] pointer-events-none">
-                {IconComponent ? (
-                  <IconComponent />
-                ) : null}
-              </div>
+                <div className="pointer-events-none absolute inset-x-0 bottom-6 mx-auto flex h-[60%] w-full items-end justify-center">
+                  {IconComponent ? (
+                    <IconComponent />
+                  ) : null}
+                </div>
+              </motion.div>
             </Link>
           )
         })}

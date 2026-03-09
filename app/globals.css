@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+:root {
+  --announcement-height: 32px;
+  --site-header-height: 84px;
+  --site-header-offset: calc(var(--announcement-height) + var(--site-header-height));
+}
+
+@media (max-width: 768px) {
+  :root {
+    --site-header-height: 76px;
+  }
+}
+
 @theme {
   --animate-marquee: marquee 20s linear infinite;
   --animate-accordion-down: accordion-down 0.2s ease-out;

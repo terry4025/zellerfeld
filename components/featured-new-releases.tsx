@@ -3,6 +3,7 @@
 import { useCallback } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { ProductSummary } from '@/lib/server/types'
 
@@ -54,7 +55,7 @@ export function FeaturedNewReleases({ products }: FeaturedNewReleasesProps) {
         <div className="flex gap-6">
           {products.map((product) => (
             <div key={product.id} className="flex-[0_0_100%] sm:flex-[0_0_50%] lg:flex-[0_0_25%] min-w-0">
-              <div className="bg-white rounded-[24px] h-[400px] flex flex-col group cursor-pointer overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+              <Link href={product.href} className="bg-white rounded-[24px] h-[400px] flex flex-col group cursor-pointer overflow-hidden shadow-sm hover:shadow-md transition-shadow">
                 <div className="relative w-full h-[65%] overflow-hidden bg-[#F5F5F5]">
                   <Image
                     src={product.imagePath}
@@ -82,16 +83,19 @@ export function FeaturedNewReleases({ products }: FeaturedNewReleasesProps) {
                     </div>
                   </div>
                 </div>
-              </div>
+              </Link>
             </div>
           ))}
         </div>
       </div>
 
       <div className="mt-12 flex justify-center">
-        <button className="bg-white border border-gray-200 hover:border-gray-300 text-black px-12 py-4 rounded-full font-bold transition-all shadow-sm hover:shadow-md w-full max-w-md">
+        <Link
+          href="/shop?collection=featured-new-releases"
+          className="bg-white border border-gray-200 hover:border-gray-300 text-black px-12 py-4 rounded-full font-bold transition-all shadow-sm hover:shadow-md w-full max-w-md text-center"
+        >
           See All
-        </button>
+        </Link>
       </div>
     </section>
   )

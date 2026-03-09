@@ -1,8 +1,9 @@
 import Image from 'next/image'
+import Link from 'next/link'
 
 export function CommunityCTA() {
   return (
-    <section className="relative h-screen w-full overflow-hidden bg-black text-white mb-4 md:mb-8">
+    <section id="community" className="relative h-screen w-full overflow-hidden bg-black text-white mb-4 md:mb-8 scroll-mt-40">
       <Image
         src="/images/Community CTA (Section 10 크리에이터 메인 이미지).png"
         alt="Community Background"
@@ -31,9 +32,12 @@ export function CommunityCTA() {
               Join our Discord channel where you can access and contribute to a playground of imagination and create radical ideas that will shape the future of footwear.
             </p>
           </div>
-          <button className="bg-white/10 hover:bg-white/20 border border-white/20 text-white px-8 py-4 rounded-full font-bold transition-all backdrop-blur-sm shrink-0">
+          <Link
+            href="/submit-design"
+            className="bg-white/10 hover:bg-white/20 border border-white/20 text-white px-8 py-4 rounded-full font-bold transition-all backdrop-blur-sm shrink-0"
+          >
             Learn more
-          </button>
+          </Link>
         </div>
       </div>
     </section>

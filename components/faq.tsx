@@ -21,7 +21,7 @@ export function FAQ({ faqs }: FAQProps) {
   }
 
   return (
-    <section className="py-32 px-6 max-w-[1600px] mx-auto bg-[#E6E6E6]">
+    <section id="faq" className="py-32 px-6 max-w-[1600px] mx-auto bg-[#E6E6E6] scroll-mt-40">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
         <div className="lg:col-span-4">
           <h2 className="text-4xl md:text-5xl font-medium tracking-tight sticky top-32">

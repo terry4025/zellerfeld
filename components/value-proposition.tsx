@@ -1,11 +1,11 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { Footprints, Feather, Droplets } from 'lucide-react'
 
 export function ValueProposition() {
   return (
-    <section className="py-24 px-6 max-w-[1600px] mx-auto">
+    <section id="why-zellerfeld" className="py-24 px-6 max-w-[1600px] mx-auto scroll-mt-40">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-        {/* Left Image */}
         <div className="relative aspect-square lg:aspect-[4/3] rounded-3xl overflow-hidden bg-zinc-900">
           <video
             autoPlay
@@ -18,7 +18,6 @@ export function ValueProposition() {
           </video>
         </div>
 
-        {/* Right Content */}
         <div className="flex flex-col gap-12 max-w-xl">
           <h2 className="text-5xl md:text-6xl font-medium tracking-tight leading-tight">
             Custom fitted to the shape of your feet
@@ -56,9 +55,12 @@ export function ValueProposition() {
             </div>
           </div>
 
-          <button className="bg-white border border-gray-200 hover:border-gray-300 text-black px-8 py-4 rounded-full font-bold transition-all shadow-sm hover:shadow-md w-fit">
+          <Link
+            href="/scan-your-feet"
+            className="bg-white border border-gray-200 hover:border-gray-300 text-black px-8 py-4 rounded-full font-bold transition-all shadow-sm hover:shadow-md w-fit"
+          >
             How to Scan your feet
-          </button>
+          </Link>
         </div>
       </div>
     </section>

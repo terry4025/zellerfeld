@@ -104,6 +104,27 @@ export type NewsletterSubscriptionResult = {
   email: string;
 };
 
+export type CatalogSearchResponse = {
+  query: string;
+  products: ProductSummary[];
+  creators: CreatorSummary[];
+  categories: CategorySummary[];
+  total: number;
+};
+
+export type AccountUser = {
+  id: string;
+  email: string;
+  displayName: string;
+  initials: string;
+  createdAt: string;
+};
+
+export type AuthResponse = {
+  success: true;
+  user: AccountUser;
+};
+
 export type AdminResponse = {
   resource: AdminResource;
   data: unknown;

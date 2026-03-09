@@ -1,7 +1,6 @@
 import { Inter } from 'next/font/google'
 import './globals.css'
 import type { Metadata } from 'next'
-import { InitialLoader } from '@/components/initial-loader'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -21,7 +20,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable}`}>
       <body className="font-sans antialiased text-black bg-[#E6E6E6]" suppressHydrationWarning>
-        <InitialLoader />
         {children}
       </body>
     </html>

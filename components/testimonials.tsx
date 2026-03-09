@@ -1,7 +1,9 @@
 'use client'
 
+import { useState } from 'react'
 import Image from 'next/image'
 import { Star } from 'lucide-react'
+import type { Swiper as SwiperInstance } from 'swiper'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { EffectCoverflow, Pagination } from 'swiper/modules'
 import type { TestimonialDto } from '@/lib/server/types'
@@ -15,6 +17,8 @@ type TestimonialsProps = {
 }
 
 export function Testimonials({ testimonials }: TestimonialsProps) {
+  const [swiper, setSwiper] = useState<SwiperInstance | null>(null)
+
   if (!testimonials.length) {
     return (
       <section className="py-32 px-6 max-w-[1600px] mx-auto bg-[#E6E6E6] relative overflow-hidden">
@@ -26,6 +30,7 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
   return (
     <section className="py-32 px-6 max-w-[1600px] mx-auto bg-[#E6E6E6] relative overflow-hidden">
       <Swiper
+        onSwiper={setSwiper}
         effect={'coverflow'}
         grabCursor={true}
         centeredSlides={true}
@@ -42,11 +47,20 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
         modules={[EffectCoverflow, Pagination]}
         className="w-full py-12"
       >
-        {testimonials.map((testimonial) => (
+        {testimonials.map((testimonial, index) => (
           <SwiperSlide key={testimonial.id} className="!w-[85%] sm:!w-[60%] lg:!w-[40%]">
             {({ isActive }) => (
               <div
+                onClick={() => swiper?.slideToLoop(index)}
                 className={`relative aspect-square md:aspect-[4/5] rounded-3xl overflow-hidden p-6 md:p-12 flex items-center justify-center shadow-2xl transition-opacity duration-500 ease-out ${isActive ? 'opacity-100' : 'opacity-70'}`}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault()
+                    swiper?.slideToLoop(index)
+                  }
+                }}
               >
                 {/* Card Wrapper with unique macro-texture background */}
                 <Image
