@@ -2,14 +2,29 @@ import { cache } from "react";
 
 import { mapHomeResponse } from "@/lib/server/dto-mappers/home";
 import { isDatabaseConfigured } from "@/lib/server/env";
+import { fallbackHomeData } from "@/lib/server/fallback-data";
 import { findHomeRecords } from "@/lib/server/repositories/home-repository";
-import { EMPTY_HOME_RESPONSE } from "@/lib/server/types";
+
+function hasHomeContent(data: typeof fallbackHomeData) {
+  return (
+    data.heroSlides.length > 0 &&
+    data.collections.length > 0 &&
+    data.categories.length > 0 &&
+    data.featuredCreators.length > 0
+  );
+}
 
 export const getHomePageData = cache(async () => {
   if (!isDatabaseConfigured()) {
-    return EMPTY_HOME_RESPONSE;
+    return fallbackHomeData;
   }
 
-  const records = await findHomeRecords();
-  return mapHomeResponse(records);
+  try {
+    const records = await findHomeRecords();
+    const data = mapHomeResponse(records);
+    return hasHomeContent(data) ? data : fallbackHomeData;
+  } catch (error) {
+    console.error("Failed to load home data from database. Falling back to bundled data.", error);
+    return fallbackHomeData;
+  }
 });
