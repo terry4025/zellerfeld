@@ -1,0 +1,175 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CollectionKind {
+  TOP_10
+  FEATURED_NEW_RELEASES
+  CLASSIC_STYLES
+}
+
+enum ProductStatus {
+  ACTIVE
+  SOLD_OUT
+  COMING_SOON
+  ARCHIVED
+}
+
+enum SubscriberStatus {
+  SUBSCRIBED
+  UNSUBSCRIBED
+}
+
+model Category {
+  id          String            @id @default(cuid())
+  slug        String            @unique
+  name        String
+  description String?
+  iconKey     String
+  sortOrder   Int               @default(0)
+  isPublished Boolean           @default(true)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  products    ProductCategory[]
+
+  @@index([isPublished, sortOrder])
+}
+
+model Creator {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  bio         String?
+  avatarPath  String
+  designCount Int       @default(0)
+  isFeatured  Boolean   @default(false)
+  sortOrder   Int       @default(0)
+  isPublished Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  products    Product[]
+
+  @@index([isPublished, isFeatured, sortOrder])
+}
+
+model Product {
+  id              String                  @id @default(cuid())
+  slug            String                  @unique
+  name            String
+  brand           String
+  creatorId       String
+  priceAmount     Int
+  currency        String                  @default("USD")
+  status          ProductStatus           @default(ACTIVE)
+  badge           String?
+  imagePath       String
+  logoText        String?
+  logoImagePath   String?
+  accentColors    String[]                @default([])
+  sortOrder       Int                     @default(0)
+  isPublished     Boolean                 @default(true)
+  createdAt       DateTime                @default(now())
+  updatedAt       DateTime                @updatedAt
+  creator         Creator                 @relation(fields: [creatorId], references: [id], onDelete: Restrict)
+  categories      ProductCategory[]
+  collectionItems ProductCollectionItem[]
+
+  @@index([creatorId])
+  @@index([isPublished, sortOrder])
+}
+
+model ProductCategory {
+  productId  String
+  categoryId String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([productId, categoryId])
+  @@index([categoryId])
+}
+
+model ProductCollection {
+  id          String                  @id @default(cuid())
+  slug        String                  @unique
+  kind        CollectionKind          @unique
+  title       String
+  description String?
+  sortOrder   Int                     @default(0)
+  isPublished Boolean                 @default(true)
+  createdAt   DateTime                @default(now())
+  updatedAt   DateTime                @updatedAt
+  items       ProductCollectionItem[]
+
+  @@index([isPublished, sortOrder])
+}
+
+model ProductCollectionItem {
+  collectionId String
+  productId    String
+  sortOrder    Int               @default(0)
+  collection   ProductCollection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  product      Product           @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([collectionId, productId])
+  @@unique([collectionId, sortOrder])
+  @@index([productId])
+}
+
+model HeroSlide {
+  id          String   @id @default(cuid())
+  badge       String
+  title       String
+  subtitle    String
+  mediaPath   String
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isPublished, sortOrder])
+}
+
+model Testimonial {
+  id          String   @id @default(cuid())
+  quote       String
+  author      String
+  rating      Int      @default(5)
+  imagePath   String
+  company     String   @default("Zellerfeld Shoe Company Inc.")
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isPublished, sortOrder])
+}
+
+model Faq {
+  id          String   @id @default(cuid())
+  question    String
+  answer      String
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isPublished, sortOrder])
+}
+
+model NewsletterSubscriber {
+  id             String           @id @default(cuid())
+  email          String           @unique
+  source         String           @default("footer")
+  status         SubscriberStatus @default(SUBSCRIBED)
+  subscribedAt   DateTime         @default(now())
+  unsubscribedAt DateTime?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  @@index([status])
+}
