@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 
+import { WishlistButton } from "@/components/storefront/wishlist-button";
 import type { ProductSummary } from "@/lib/server/types";
 import { cn } from "@/lib/utils";
 
@@ -57,6 +58,9 @@ export function ProductCard({ product, index, className }: ProductCardProps) {
               </span>
             </div>
           ) : null}
+          <div className="absolute right-4 top-4 z-10">
+            <WishlistButton productId={product.id} size="sm" />
+          </div>
         </div>
         <div className="flex flex-1 flex-col gap-4 p-5">
           <div className="flex items-center gap-3">

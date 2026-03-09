@@ -14,21 +14,26 @@ import {
   deleteSessionByTokenHash,
   findSessionByTokenHash,
   findUserByEmail,
+  findUserById,
   updateUserProfile,
 } from "@/lib/server/repositories/auth-repository";
+import {
+  createLocalSession,
+  createLocalUserWithPassword,
+  deleteExpiredLocalSessionsForUser,
+  deleteLocalSessionByTokenHash,
+  findLocalSessionByTokenHash,
+  findLocalUserByEmail,
+  findLocalUserById,
+  updateLocalUserProfile,
+} from "@/lib/server/local-store";
 import type { AccountUser } from "@/lib/server/types";
-
-function assertAuthAvailable() {
-  if (!isDatabaseConfigured()) {
-    throw new HttpError(503, "Account features require a configured database.");
-  }
-}
 
 function mapAccountUser(input: {
   id: string;
   email: string;
   displayName: string;
-  createdAt: Date;
+  createdAt: Date | string;
 }): AccountUser {
   return {
     id: input.id,
@@ -39,21 +44,29 @@ function mapAccountUser(input: {
       .slice(0, 2)
       .map((chunk) => chunk[0]?.toUpperCase() ?? "")
       .join(""),
-    createdAt: input.createdAt.toISOString(),
+    createdAt: new Date(input.createdAt).toISOString(),
   };
 }
 
 async function createUserSession(userId: string) {
-  await deleteExpiredSessionsForUser(userId);
-
   const sessionToken = createSessionToken();
   const expiresAt = createSessionExpiryDate();
 
-  await createSession({
-    userId,
-    tokenHash: hashSessionToken(sessionToken),
-    expiresAt,
-  });
+  if (isDatabaseConfigured()) {
+    await deleteExpiredSessionsForUser(userId);
+    await createSession({
+      userId,
+      tokenHash: hashSessionToken(sessionToken),
+      expiresAt,
+    });
+  } else {
+    await deleteExpiredLocalSessionsForUser(userId);
+    await createLocalSession({
+      userId,
+      tokenHash: hashSessionToken(sessionToken),
+      expiresAt,
+    });
+  }
 
   return {
     sessionToken,
@@ -61,25 +74,45 @@ async function createUserSession(userId: string) {
   };
 }
 
+async function getAccountUserById(userId: string) {
+  const user = isDatabaseConfigured()
+    ? await findUserById(userId)
+    : await findLocalUserById(userId);
+
+  if (!user) {
+    throw new HttpError(404, "User not found.");
+  }
+
+  return mapAccountUser(user);
+}
+
 export async function signUpAccount(input: {
   email: string;
   password: string;
   displayName: string;
 }) {
-  assertAuthAvailable();
-
   const email = normalizeEmail(input.email);
-  const existingUser = await findUserByEmail(email);
+  const existingUser = isDatabaseConfigured()
+    ? await findUserByEmail(email)
+    : await findLocalUserByEmail(email);
 
   if (existingUser) {
     throw new HttpError(409, "An account with this email already exists.");
   }
 
-  const user = await createUserWithPassword({
-    email,
-    displayName: input.displayName.trim(),
-    passwordHash: hashPassword(input.password),
-  });
+  const displayName = input.displayName.trim();
+  const passwordHash = hashPassword(input.password);
+  const user = isDatabaseConfigured()
+    ? await createUserWithPassword({
+        email,
+        displayName,
+        passwordHash,
+      })
+    : await createLocalUserWithPassword({
+        email,
+        displayName,
+        passwordHash,
+      });
   const session = await createUserSession(user.id);
 
   return {
@@ -89,72 +122,115 @@ export async function signUpAccount(input: {
 }
 
 export async function signInAccount(input: { email: string; password: string }) {
-  assertAuthAvailable();
-
   const email = normalizeEmail(input.email);
-  const user = await findUserByEmail(email);
+  let userId: string;
 
-  if (!user?.passwordCredential) {
-    throw new HttpError(401, "Invalid email or password.");
+  if (isDatabaseConfigured()) {
+    const user = await findUserByEmail(email);
+    const passwordHash = user?.passwordCredential?.passwordHash;
+
+    if (!passwordHash || !verifyPassword(input.password, passwordHash)) {
+      throw new HttpError(401, "Invalid email or password.");
+    }
+
+    userId = user.id;
+  } else {
+    const user = await findLocalUserByEmail(email);
+    const passwordHash = user?.passwordHash;
+
+    if (!passwordHash || !verifyPassword(input.password, passwordHash)) {
+      throw new HttpError(401, "Invalid email or password.");
+    }
+
+    userId = user.id;
   }
 
-  if (!verifyPassword(input.password, user.passwordCredential.passwordHash)) {
-    throw new HttpError(401, "Invalid email or password.");
-  }
-
-  const session = await createUserSession(user.id);
+  const accountUser = await getAccountUserById(userId);
+  const session = await createUserSession(userId);
 
   return {
-    user: mapAccountUser(user),
+    user: accountUser,
     ...session,
   };
 }
 
 export async function signOutAccount(sessionToken: string | null) {
-  assertAuthAvailable();
-
   if (!sessionToken) {
     return;
   }
 
-  await deleteSessionByTokenHash(hashSessionToken(sessionToken));
+  const tokenHash = hashSessionToken(sessionToken);
+
+  if (isDatabaseConfigured()) {
+    await deleteSessionByTokenHash(tokenHash);
+  } else {
+    await deleteLocalSessionByTokenHash(tokenHash);
+  }
 }
 
 export async function getCurrentAccountUser(sessionToken: string | null) {
-  assertAuthAvailable();
-
   if (!sessionToken) {
     return null;
   }
 
-  const session = await findSessionByTokenHash(hashSessionToken(sessionToken));
+  const tokenHash = hashSessionToken(sessionToken);
 
-  if (!session || session.expiresAt <= new Date()) {
+  if (isDatabaseConfigured()) {
+    const session = await findSessionByTokenHash(tokenHash);
+
+    if (!session || session.expiresAt <= new Date()) {
+      return null;
+    }
+
+    return mapAccountUser(session.user);
+  }
+
+  const session = await findLocalSessionByTokenHash(tokenHash);
+
+  if (!session || new Date(session.expiresAt) <= new Date()) {
     return null;
   }
 
-  return mapAccountUser(session.user);
+  const user = await findLocalUserById(session.userId);
+  return user ? mapAccountUser(user) : null;
 }
 
 export async function updateCurrentAccountUser(input: {
   sessionToken: string | null;
   displayName: string;
 }) {
-  assertAuthAvailable();
-
   if (!input.sessionToken) {
     throw new HttpError(401, "You must be signed in to update your profile.");
   }
 
-  const session = await findSessionByTokenHash(hashSessionToken(input.sessionToken));
+  const tokenHash = hashSessionToken(input.sessionToken);
 
-  if (!session || session.expiresAt <= new Date()) {
+  if (isDatabaseConfigured()) {
+    const session = await findSessionByTokenHash(tokenHash);
+
+    if (!session || session.expiresAt <= new Date()) {
+      throw new HttpError(401, "Your session has expired. Sign in again.");
+    }
+
+    const user = await updateUserProfile({
+      userId: session.userId,
+      displayName: input.displayName.trim(),
+    });
+
+    return mapAccountUser(user);
+  }
+
+  const session = await findLocalSessionByTokenHash(tokenHash);
+
+  if (!session || new Date(session.expiresAt) <= new Date()) {
     throw new HttpError(401, "Your session has expired. Sign in again.");
   }
 
-  const user = await updateUserProfile({
+  const user = await updateLocalUserProfile({
     userId: session.userId,
     displayName: input.displayName.trim(),
+  }).catch(() => {
+    throw new HttpError(404, "User not found.");
   });
 
   return mapAccountUser(user);

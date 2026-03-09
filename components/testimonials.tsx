@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef } from 'react'
 import Image from 'next/image'
 import { Star } from 'lucide-react'
 import type { Swiper as SwiperInstance } from 'swiper'
@@ -16,8 +16,54 @@ type TestimonialsProps = {
   testimonials: TestimonialDto[]
 }
 
+type SwiperWithInteractionState = SwiperInstance & {
+  allowClick?: boolean
+}
+
 export function Testimonials({ testimonials }: TestimonialsProps) {
-  const [swiper, setSwiper] = useState<SwiperInstance | null>(null)
+  const swiperRef = useRef<SwiperInstance | null>(null)
+
+  const handleDirectionalClick = (
+    swiper: SwiperInstance,
+    event: MouseEvent | PointerEvent | TouchEvent,
+  ) => {
+    if ((swiper as SwiperWithInteractionState).allowClick === false) {
+      return
+    }
+
+    const activeSlide = swiper.slides[swiper.activeIndex] as HTMLElement | undefined
+    if (!activeSlide) {
+      return
+    }
+
+    const target = event.target as HTMLElement | null
+    if (target?.closest('a, button, input, textarea, select, summary')) {
+      return
+    }
+
+    const clientX =
+      'clientX' in event
+        ? event.clientX
+        : event.changedTouches && event.changedTouches.length > 0
+          ? event.changedTouches[0].clientX
+          : null
+
+    if (clientX == null) {
+      return
+    }
+
+    const { left, right } = activeSlide.getBoundingClientRect()
+    const edgeThreshold = 8
+
+    if (clientX < left - edgeThreshold) {
+      swiper.slidePrev()
+      return
+    }
+
+    if (clientX > right + edgeThreshold) {
+      swiper.slideNext()
+    }
+  }
 
   if (!testimonials.length) {
     return (
@@ -30,12 +76,16 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
   return (
     <section className="py-32 px-6 max-w-[1600px] mx-auto bg-[#E6E6E6] relative overflow-hidden">
       <Swiper
-        onSwiper={setSwiper}
+        onSwiper={(instance) => {
+          swiperRef.current = instance
+        }}
         effect={'coverflow'}
         grabCursor={true}
         centeredSlides={true}
         slidesPerView={'auto'}
         loop={true}
+        watchSlidesProgress={true}
+        onClick={handleDirectionalClick}
         coverflowEffect={{
           rotate: 35,
           stretch: 0,
@@ -51,14 +101,13 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
           <SwiperSlide key={testimonial.id} className="!w-[85%] sm:!w-[60%] lg:!w-[40%]">
             {({ isActive }) => (
               <div
-                onClick={() => swiper?.slideToLoop(index)}
                 className={`relative aspect-square md:aspect-[4/5] rounded-3xl overflow-hidden p-6 md:p-12 flex items-center justify-center shadow-2xl transition-opacity duration-500 ease-out ${isActive ? 'opacity-100' : 'opacity-70'}`}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(event) => {
                   if (event.key === 'Enter' || event.key === ' ') {
                     event.preventDefault()
-                    swiper?.slideToLoop(index)
+                    swiperRef.current?.slideToLoop(index)
                   }
                 }}
               >

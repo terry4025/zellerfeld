@@ -146,76 +146,76 @@ const allProducts = [
     categorySlugs: ["slides-mules"],
   }),
   createProduct({
-    slug: "product-5",
-    name: "Product 5",
-    brand: "Brand 5",
-    creatorSlug: "brand-5",
-    creatorName: "Brand 5",
-    priceAmount: 12900,
-    badge: "New",
+    slug: "ivory-rift-clog",
+    name: "Ivory Rift Clog",
+    brand: "Atelier Rift",
+    creatorSlug: "atelier-rift",
+    creatorName: "Atelier Rift",
+    priceAmount: 14900,
+    badge: "New Shape",
     imagePath: "/images/Product Image Cards 5.png",
-    logoImagePath: "https://picsum.photos/seed/logo-5/100/100",
+    logoText: "AR",
+    categorySlugs: ["slides-mules"],
+  }),
+  createProduct({
+    slug: "blue-current-slip",
+    name: "Blue Current Slip",
+    brand: "Currentform",
+    creatorSlug: "currentform",
+    creatorName: "Currentform",
+    priceAmount: 18900,
+    badge: "Trending",
+    imagePath: "/images/Product Image Cards 6.png",
+    logoText: "CF",
     categorySlugs: ["casuals"],
   }),
   createProduct({
-    slug: "product-6",
-    name: "Product 6",
-    brand: "Brand 6",
-    creatorSlug: "brand-6",
-    creatorName: "Brand 6",
-    priceAmount: 19900,
-    badge: "Trending",
-    imagePath: "/images/Product Image Cards 6.png",
-    logoImagePath: "https://picsum.photos/seed/logo-6/100/100",
-    categorySlugs: ["collectibles"],
-  }),
-  createProduct({
-    slug: "product-7",
-    name: "Product 7",
-    brand: "Brand 7",
-    creatorSlug: "brand-7",
-    creatorName: "Brand 7",
-    priceAmount: 15900,
+    slug: "dune-frame-runner",
+    name: "Dune Frame Runner",
+    brand: "Duneframe",
+    creatorSlug: "duneframe",
+    creatorName: "Duneframe",
+    priceAmount: 17900,
     badge: "New",
     imagePath: "/images/Product Image Cards 7.png",
-    logoImagePath: "https://picsum.photos/seed/logo-7/100/100",
+    logoText: "D",
     categorySlugs: ["sneakers"],
   }),
   createProduct({
-    slug: "product-8",
-    name: "Product 8",
-    brand: "Brand 8",
-    creatorSlug: "brand-8",
-    creatorName: "Brand 8",
-    priceAmount: 21900,
+    slug: "crimson-drift-loafer",
+    name: "Crimson Drift Loafer",
+    brand: "Redline",
+    creatorSlug: "redline-studio",
+    creatorName: "Redline Studio",
+    priceAmount: 16900,
     badge: "Bestseller",
     imagePath: "/images/Product Image Cards 8.png",
-    logoImagePath: "https://picsum.photos/seed/logo-8/100/100",
-    categorySlugs: ["collectibles"],
+    logoText: "R",
+    categorySlugs: ["casuals"],
   }),
   createProduct({
-    slug: "product-9",
-    name: "Product 9",
-    brand: "Brand 9",
-    creatorSlug: "brand-9",
-    creatorName: "Brand 9",
-    priceAmount: 29900,
+    slug: "aero-forge-runner",
+    name: "AERO Forge Runner",
+    brand: "AERO",
+    creatorSlug: "futurefoot",
+    creatorName: "Futurefoot",
+    priceAmount: 28900,
     badge: "Limited",
     imagePath: "/images/Product Image Cards 9.png",
-    logoImagePath: "https://picsum.photos/seed/logo-9/100/100",
-    categorySlugs: ["boots"],
+    logoText: "A",
+    categorySlugs: ["sneakers"],
   }),
   createProduct({
-    slug: "product-10",
-    name: "Product 10",
-    brand: "Brand 10",
-    creatorSlug: "brand-10",
-    creatorName: "Brand 10",
-    priceAmount: 18900,
-    badge: "New Color",
+    slug: "terra-weave-trainer",
+    name: "Terra Weave Trainer",
+    brand: "Terraweave",
+    creatorSlug: "terraweave",
+    creatorName: "Terraweave",
+    priceAmount: 19900,
+    badge: "Earth Tone",
     imagePath: "/images/Product Image Cards 10.png",
-    logoImagePath: "https://picsum.photos/seed/logo-10/100/100",
-    categorySlugs: ["sneakers"],
+    logoText: "T",
+    categorySlugs: ["barefoots"],
   }),
   createProduct({
     slug: "mars-mellow",
@@ -425,12 +425,12 @@ const collectionMap = [
       "halo-1",
       "mars-mellow-slide",
       "apthcry-mule",
-      "product-5",
-      "product-6",
-      "product-7",
-      "product-8",
-      "product-9",
-      "product-10",
+      "ivory-rift-clog",
+      "blue-current-slip",
+      "dune-frame-runner",
+      "crimson-drift-loafer",
+      "aero-forge-runner",
+      "terra-weave-trainer",
     ],
   },
   {
@@ -476,50 +476,196 @@ const fallbackCategories: CategorySummary[] = categoryBase.map((category) => ({
   href: `/categories/${category.slug}`,
 }));
 
-const featuredCreators: CreatorSummary[] = [
+const creatorMeta: Record<
+  string,
   {
-    id: "khamis-studio",
-    slug: "khamis-studio",
+    name: string;
+    bio: string | null;
+    avatarPath: string;
+    isFeatured: boolean;
+    sortOrder: number;
+  }
+> = {
+  nike: {
+    name: "NIKE",
+    bio: "Experimental sportswear icon.",
+    avatarPath: "/images/Product Image Cards image 1.png",
+    isFeatured: false,
+    sortOrder: 10,
+  },
+  halo: {
+    name: "Halo",
+    bio: "Minimal future essentials.",
+    avatarPath: "/images/Product Image Cards 2.png",
+    isFeatured: false,
+    sortOrder: 20,
+  },
+  "trio-trapped-in-paradise": {
+    name: "trio - trapped in paradise",
+    bio: "Soft sculptural footwear experiments.",
+    avatarPath: "/images/Product Image Cards 3.png",
+    isFeatured: false,
+    sortOrder: 30,
+  },
+  apthcry: {
+    name: "APTHCRY",
+    bio: "Sharp utility silhouettes.",
+    avatarPath: "/images/Product Image Cards 4.png",
+    isFeatured: false,
+    sortOrder: 40,
+  },
+  "atelier-rift": {
+    name: "Atelier Rift",
+    bio: "Open lattice clogs with sculpted heel geometry.",
+    avatarPath: "/images/Product Image Cards 5.png",
+    isFeatured: false,
+    sortOrder: 50,
+  },
+  currentform: {
+    name: "Currentform",
+    bio: "Monolithic slip-ons shaped by wave-driven lines.",
+    avatarPath: "/images/Product Image Cards 6.png",
+    isFeatured: false,
+    sortOrder: 60,
+  },
+  duneframe: {
+    name: "Duneframe",
+    bio: "Light knit runners wrapped in printed support frames.",
+    avatarPath: "/images/Product Image Cards 7.png",
+    isFeatured: false,
+    sortOrder: 70,
+  },
+  "redline-studio": {
+    name: "Redline Studio",
+    bio: "Color-saturated loafers with airy lattice underpinnings.",
+    avatarPath: "/images/Product Image Cards 8.png",
+    isFeatured: false,
+    sortOrder: 80,
+  },
+  futurefoot: {
+    name: "Futurefoot",
+    bio: "Technical printed runners with aerospace-inspired detailing.",
+    avatarPath: "/images/Product Image Cards 9.png",
+    isFeatured: false,
+    sortOrder: 90,
+  },
+  terraweave: {
+    name: "Terraweave",
+    bio: "Breathable lattice trainers built around natural-foot motion.",
+    avatarPath: "/images/Product Image Cards 10.png",
+    isFeatured: false,
+    sortOrder: 100,
+  },
+  adro: {
+    name: "ADRO",
+    bio: "Color-forward new releases.",
+    avatarPath: "/images/Product Image Cards 2.png",
+    isFeatured: false,
+    sortOrder: 110,
+  },
+  icakostika: {
+    name: "ICAKOSTIKA",
+    bio: "Organic lattice forms.",
+    avatarPath: "/images/Product Image Cards 3.png",
+    isFeatured: false,
+    sortOrder: 120,
+  },
+  yggdrasil: {
+    name: "Yggdrasil",
+    bio: "Conceptual performance forms.",
+    avatarPath: "/images/Product Image Cards 4.png",
+    isFeatured: false,
+    sortOrder: 130,
+  },
+  "trotter-design": {
+    name: "Trotter Design",
+    bio: "Lifestyle-first footwear design.",
+    avatarPath: "/images/Product Image Cards image 1.png",
+    isFeatured: false,
+    sortOrder: 140,
+  },
+  "fused-footwear": {
+    name: "FUSED Footwear",
+    bio: "Heavy-duty printed boots and mules.",
+    avatarPath: "/images/Kugun (쿠군) - 강인한 밀리터리 부츠 스타일.png",
+    isFeatured: false,
+    sortOrder: 150,
+  },
+  "creator-4": {
+    name: "Creator 4",
+    bio: "Classic minimalist sneaker studies.",
+    avatarPath: "/images/Classic 4 (클래식 4) - 시대를 초월한 미니멀 스니커즈.png",
+    isFeatured: false,
+    sortOrder: 160,
+  },
+  "khamis-studio": {
     name: "Khamis Studio",
     bio: "Future-native experimental studio.",
     avatarPath: "/images/Selected Creators (크리에이터 프로필 사진 4종).png",
-    designCount: 3,
-    href: "/creators/khamis-studio",
-    products: ["hezz", "hezz-slide", "ero"].map((slug) => productBySlug[slug].summary),
+    isFeatured: true,
+    sortOrder: 1,
   },
-  {
-    id: "namirumii",
-    slug: "namirumii",
+  namirumii: {
     name: "NAMIRUMII",
     bio: "Expressive mono-form experiments.",
     avatarPath: "/images/Selected Creators (크리에이터 프로필 사진 4종) 2.png",
-    designCount: 1,
-    href: "/creators/namirumii",
-    products: ["mono"].map((slug) => productBySlug[slug].summary),
+    isFeatured: true,
+    sortOrder: 2,
   },
-  {
-    id: "hek-lab",
-    slug: "hek-lab",
+  "hek-lab": {
     name: "HEK LAB",
     bio: "Bio-inspired footwear systems.",
     avatarPath: "/images/Selected Creators (크리에이터 프로필 사진 4종) 3.png",
-    designCount: 5,
-    href: "/creators/hek-lab",
-    products: ["brap", "pyr", "eddy", "super-natural", "nublado"].map(
-      (slug) => productBySlug[slug].summary,
-    ),
+    isFeatured: true,
+    sortOrder: 3,
   },
-  {
-    id: "spore",
-    slug: "spore",
+  spore: {
     name: "Spore",
     bio: "Soft textured slip-ons and hybrids.",
     avatarPath: "/images/Selected Creators (크리에이터 프로필 사진 4종) 4.png",
-    designCount: 2,
-    href: "/creators/spore",
-    products: ["paca", "neosaur"].map((slug) => productBySlug[slug].summary),
+    isFeatured: true,
+    sortOrder: 4,
   },
-];
+};
+
+const fallbackCreators: CreatorSummary[] = Object.entries(
+  allProducts.reduce<Record<string, ProductSummary[]>>((accumulator, product) => {
+    if (!accumulator[product.creatorSlug]) {
+      accumulator[product.creatorSlug] = [];
+    }
+
+    accumulator[product.creatorSlug].push(product.summary);
+    return accumulator;
+  }, {}),
+)
+  .map(([slug, products]) => {
+    const meta = creatorMeta[slug] ?? {
+      name: products[0]?.creatorName ?? slug,
+      bio: null,
+      avatarPath: products[0]?.imagePath ?? "/images/Product Image Cards image 1.png",
+      isFeatured: false,
+      sortOrder: 999,
+    };
+
+    return {
+      id: slug,
+      slug,
+      name: meta.name,
+      bio: meta.bio,
+      avatarPath: meta.avatarPath,
+      designCount: products.length,
+      href: `/creators/${slug}`,
+      products,
+    } satisfies CreatorSummary;
+  })
+  .sort(
+    (left, right) =>
+      (creatorMeta[left.slug]?.sortOrder ?? 999) - (creatorMeta[right.slug]?.sortOrder ?? 999),
+  );
+
+const featuredCreators: CreatorSummary[] = fallbackCreators.filter(
+  (creator) => creatorMeta[creator.slug]?.isFeatured,
+);
 
 const fallbackHeroSlides = [
   {
@@ -711,14 +857,18 @@ export function getFallbackProductBySlug(slug: string): ProductDetail | null {
   };
 }
 
+export function getFallbackProductSummaryById(id: string) {
+  return allProducts.find((product) => product.summary.id === id)?.summary ?? null;
+}
+
 export function getFallbackCategories() {
   return fallbackCategories;
 }
 
 export function getFallbackCreators() {
-  return featuredCreators;
+  return fallbackCreators;
 }
 
 export function getFallbackCreatorBySlug(slug: string) {
-  return featuredCreators.find((creator) => creator.slug === slug) ?? null;
+  return fallbackCreators.find((creator) => creator.slug === slug) ?? null;
 }

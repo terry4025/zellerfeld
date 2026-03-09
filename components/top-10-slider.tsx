@@ -5,6 +5,7 @@ import useEmblaCarousel from 'embla-carousel-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { WishlistButton } from '@/components/storefront/wishlist-button'
 import type { ProductSummary } from '@/lib/server/types'
 
 type Top10SliderProps = {
@@ -76,6 +77,9 @@ export function Top10Slider({ products }: Top10SliderProps) {
                       }`}>
                       {product.badge}
                     </span>
+                  </div>
+                  <div className="absolute right-4 top-4 z-20">
+                    <WishlistButton productId={product.id} size="sm" />
                   </div>
                 </div>
 

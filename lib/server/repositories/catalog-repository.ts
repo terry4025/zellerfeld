@@ -2,7 +2,7 @@ import { Prisma } from "@prisma/client";
 
 import { getDb } from "@/lib/server/db";
 
-const productInclude = Prisma.validator<Prisma.ProductInclude>()({
+export const productInclude = Prisma.validator<Prisma.ProductInclude>()({
   creator: true,
   categories: {
     include: {

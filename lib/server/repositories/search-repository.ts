@@ -80,5 +80,6 @@ export async function queryCatalogSearch(
     products: products.map(mapProductSummary),
     creators: creators.map(mapCreatorSummary),
     categories: categories.map(mapCategorySummary),
+    pages: [],
   };
 }

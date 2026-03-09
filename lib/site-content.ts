@@ -59,22 +59,22 @@ export const infoPages: Record<string, InfoPageContent> = {
     description:
       "This route stands in for full legal copy while keeping the footer and newsletter consent language connected to a real page.",
     body: [
-      "The application currently offers browsing, creator discovery, newsletter subscription, and admin-managed catalog content. It does not process orders, payments, or account-based purchases in this phase.",
+      "The application currently offers browsing, creator discovery, newsletter subscription, account access, wishlist persistence, and admin-managed catalog content. It does not process orders, payments, or account-based purchases in this phase.",
       "Any future transactional behavior should replace this placeholder with policy text that matches the final commerce implementation.",
     ],
-    highlights: ["Browsing only", "Newsletter consent", "No order processing in v1"],
+    highlights: ["Account and wishlist support", "Newsletter consent", "No order processing in v1"],
     primaryCta: { label: "Read privacy overview", href: "/privacy" },
   },
   privacy: {
     eyebrow: "Legal",
     title: "Privacy posture for the current product phase.",
     description:
-      "The live data flows here are intentionally narrow: newsletter submission, server-rendered catalog reads, and secret-gated admin requests.",
+      "The live data flows here are intentionally narrow: newsletter submission, account sessions, wishlist persistence, and secret-gated admin requests.",
     body: [
-      "The main user-submitted data path today is newsletter subscription. That flow normalizes and stores email addresses and does not yet connect to a third-party marketing platform.",
-      "Admin access is protected by a shared secret for this phase. Once user accounts or production team access are introduced, this route should be upgraded alongside the authentication model.",
+      "The main user-submitted data paths today are newsletter subscription plus basic account and wishlist storage. Those flows work against the database when configured and fall back to local persistent storage when the site runs standalone.",
+      "Admin access is still protected by a shared secret in this phase. As the product moves beyond the current lightweight account model, this route should evolve alongside the authentication and authorization stack.",
     ],
-    highlights: ["Newsletter email storage", "Secret-gated admin access", "No user accounts in scope"],
+    highlights: ["Newsletter email storage", "Account and wishlist persistence", "Secret-gated admin access"],
     primaryCta: { label: "View support guidance", href: "/help-center" },
   },
   "shipping-info": {
@@ -83,7 +83,7 @@ export const infoPages: Record<string, InfoPageContent> = {
     description:
       "This placeholder keeps the footer and support flows coherent while checkout and order systems remain explicitly out of scope.",
     body: [
-      "The current implementation is designed to showcase products, creators, and category structure. It does not yet calculate shipping rates, track orders, or handle returns through software.",
+      "The current implementation is designed to showcase products, creators, category structure, and lightweight account state. It does not yet calculate shipping rates, track orders, or handle returns through software.",
       "Use this route to explain the product state clearly and direct visitors to FAQ or newsletter flows rather than pretending order infrastructure exists.",
     ],
     highlights: ["No checkout yet", "No shipment tracking yet", "Clear customer expectation setting"],
@@ -109,10 +109,10 @@ export const infoPages: Record<string, InfoPageContent> = {
     description:
       "This page reframes the missing purchase flow into a clear pre-commerce action: understand the scan process and get ready for personalized footwear.",
     body: [
-      "The backend in this phase does not store scans or create accounts, so this route focuses on education instead of pretending the flow is completed end to end.",
-      "It should explain the value of scanning, connect the action to comfort and fit, and give users a path to stay informed when scan-enabled flows arrive.",
+      "The current product can store account identity and wishlist state, but it does not yet ingest scan files or connect scans to production workflows. This route focuses on education instead of pretending the flow is completed end to end.",
+      "It explains the value of scanning, connects the action to comfort and fit, and gives users a path to stay informed while scan-enabled flows remain out of scope.",
     ],
-    highlights: ["Fit education", "Pre-commerce onboarding", "Newsletter fallback"],
+    highlights: ["Fit education", "Account-ready but scan-light", "Newsletter fallback"],
     primaryCta: { label: "Browse the catalog", href: "/shop" },
     secondaryCta: { label: "Read why it matters", href: "/#why-zellerfeld" },
   },

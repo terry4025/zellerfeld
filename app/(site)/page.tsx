@@ -13,8 +13,6 @@ import { Testimonials } from "@/components/testimonials";
 import { FAQ } from "@/components/faq";
 import { getHomePageData } from "@/lib/server/services/home-service";
 
-export const dynamic = "force-dynamic";
-
 export default async function Home() {
   const homeData = await getHomePageData();
   const top10Products =

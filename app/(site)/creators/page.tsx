@@ -2,8 +2,6 @@ import { CreatorStrip } from "@/components/storefront/creator-strip";
 import { RouteHero } from "@/components/storefront/route-hero";
 import { getCreators } from "@/lib/server/services/catalog-service";
 
-export const dynamic = "force-dynamic";
-
 export default async function CreatorsPage() {
   const creators = await getCreators();
 

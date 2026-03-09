@@ -1,11 +1,35 @@
-import { ComingSoonPage } from "@/components/storefront/coming-soon-page";
+import { RouteHero } from "@/components/storefront/route-hero";
+import { RouteReveal } from "@/components/storefront/route-reveal";
+import { WishlistPageClient } from "@/components/storefront/wishlist-page-client";
+import { readSessionTokenFromCookies } from "@/lib/server/auth/session";
+import { getCurrentAccountUser } from "@/lib/server/services/auth-service";
+import { getWishlist } from "@/lib/server/services/wishlist-service";
 
-export default function WishlistPage() {
+export const dynamic = "force-dynamic";
+
+export default async function WishlistPage() {
+  const sessionToken = await readSessionTokenFromCookies().catch(() => null);
+  const currentUser = await getCurrentAccountUser(sessionToken).catch(() => null);
+  const wishlist = currentUser
+    ? await getWishlist(sessionToken).catch(() => ({ items: [], productIds: [] }))
+    : { items: [], productIds: [] };
+
   return (
-    <ComingSoonPage
-      eyebrow="Wishlist"
-      title="Wishlist support is parked until account persistence exists."
-      description="The icon remains visible, but now lands on a clear placeholder instead of implying saved-product functionality that is not implemented."
-    />
+    <>
+      <RouteHero
+        eyebrow="Wishlist"
+        title="Your saved products now persist against your account."
+        description="Tap the heart button on any product card or detail page to save it, then return here to review everything in one place across connected and standalone runs."
+        primaryCta={{ label: "Browse the catalog", href: "/shop" }}
+      />
+      <section className="mx-auto max-w-[1600px] px-6 py-12 md:py-16">
+        <RouteReveal>
+          <WishlistPageClient
+            initialItems={wishlist.items}
+            signedIn={Boolean(currentUser)}
+          />
+        </RouteReveal>
+      </section>
+    </>
   );
 }

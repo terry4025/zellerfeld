@@ -16,6 +16,9 @@
   --animate-marquee: marquee 20s linear infinite;
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-loader-grid-drift: loader-grid-drift 14s linear infinite;
+  --animate-loader-noise-pan: loader-noise-pan 12s linear infinite;
+  --animate-loader-vignette-breathe: loader-vignette-breathe 7s ease-in-out infinite;
 
   @keyframes marquee {
     0% {
@@ -43,4 +46,76 @@
       height: 0;
     }
   }
+
+  @keyframes loader-grid-drift {
+    0% {
+      transform: perspective(1000px) rotateX(76deg) translate3d(0, 0, 0) scale(1.85);
+    }
+    50% {
+      transform: perspective(1000px) rotateX(76deg) translate3d(0, -2%, 0) scale(1.88);
+    }
+    100% {
+      transform: perspective(1000px) rotateX(76deg) translate3d(0, -4%, 0) scale(1.91);
+    }
+  }
+
+  @keyframes loader-noise-pan {
+    0% {
+      transform: translate3d(0, 0, 0);
+      opacity: 0.22;
+    }
+    50% {
+      transform: translate3d(-2%, 1%, 0);
+      opacity: 0.3;
+    }
+    100% {
+      transform: translate3d(2%, -1%, 0);
+      opacity: 0.22;
+    }
+  }
+
+  @keyframes loader-vignette-breathe {
+    0% {
+      opacity: 0.72;
+    }
+    50% {
+      opacity: 0.9;
+    }
+    100% {
+      opacity: 0.72;
+    }
+  }
+}
+
+.loader-grid-floor {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent 40%);
+  background-size: 64px 64px, 64px 64px, 100% 100%;
+  background-position: center;
+  transform-origin: bottom center;
+  animation: var(--animate-loader-grid-drift);
+}
+
+.loader-grid-noise {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.12), transparent 18%),
+    radial-gradient(circle at 78% 30%, rgba(255, 255, 255, 0.08), transparent 16%),
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+  mix-blend-mode: screen;
+  animation: var(--animate-loader-noise-pan);
+}
+
+.loader-vignette {
+  background:
+    radial-gradient(circle at center, transparent 34%, rgba(0, 0, 0, 0.42) 78%, rgba(0, 0, 0, 0.86) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.36));
+  animation: var(--animate-loader-vignette-breathe);
 }

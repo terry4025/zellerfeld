@@ -1,11 +1,12 @@
 'use client'
 
-import { startTransition, useDeferredValue, useEffect, useState } from 'react'
+import { startTransition, useCallback, useState } from 'react'
 import { Loader2, Search } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 
 import { CatalogGrid } from '@/components/storefront/catalog-grid'
+import { useCatalogSearch } from '@/lib/client/use-catalog-search'
 import type {
   CatalogSearchResponse,
   CategorySummary,
@@ -27,80 +28,34 @@ export function CatalogSearchExperience({
 }: CatalogSearchExperienceProps) {
   const router = useRouter()
   const [query, setQuery] = useState(initialQuery)
-  const [results, setResults] = useState<CatalogSearchResponse | null>(initialResults)
-  const [isLoading, setIsLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  const deferredQuery = useDeferredValue(query)
 
-  useEffect(() => {
-    setQuery(initialQuery)
-    setResults(initialResults)
-    setError(null)
-  }, [initialQuery, initialResults])
+  const handleResolvedQuery = useCallback((normalized: string) => {
+    startTransition(() => {
+      router.replace(`/search?q=${encodeURIComponent(normalized)}`, { scroll: false })
+    })
+  }, [router])
 
-  useEffect(() => {
-    const normalized = deferredQuery.trim()
-    const initialNormalized = initialQuery.trim()
+  const handleClearedQuery = useCallback(() => {
+    startTransition(() => {
+      router.replace('/search', { scroll: false })
+    })
+  }, [router])
 
-    if (normalized === initialNormalized) {
-      setResults(initialResults)
-      setIsLoading(false)
-      setError(null)
-      return
-    }
-
-    const controller = new AbortController()
-    const timer = window.setTimeout(async () => {
-      if (!normalized) {
-        setResults(null)
-        setError(null)
-        setIsLoading(false)
-        startTransition(() => {
-          router.replace('/search', { scroll: false })
-        })
-        return
-      }
-
-      setIsLoading(true)
-
-      try {
-        const response = await fetch(`/api/search?q=${encodeURIComponent(normalized)}&limit=6`, {
-          cache: 'no-store',
-          signal: controller.signal,
-        })
-        const payload = (await response.json()) as CatalogSearchResponse & { error?: string }
-
-        if (!response.ok) {
-          throw new Error(payload.error ?? 'Unable to search right now.')
-        }
-
-        setResults(payload)
-        setError(null)
-        startTransition(() => {
-          router.replace(`/search?q=${encodeURIComponent(normalized)}`, { scroll: false })
-        })
-      } catch (fetchError) {
-        if ((fetchError as Error).name === 'AbortError') {
-          return
-        }
-
-        setError(fetchError instanceof Error ? fetchError.message : 'Unable to search right now.')
-      } finally {
-        setIsLoading(false)
-      }
-    }, 180)
-
-    return () => {
-      controller.abort()
-      window.clearTimeout(timer)
-    }
-  }, [deferredQuery, initialQuery, initialResults, router])
+  const { results, isLoading, error } = useCatalogSearch({
+    query,
+    initialQuery,
+    initialResults,
+    limit: 6,
+    onResolvedQuery: handleResolvedQuery,
+    onClearedQuery: handleClearedQuery,
+  })
 
   const hasQuery = query.trim().length > 0
   const hasResults =
     (results?.products.length ?? 0) +
       (results?.creators.length ?? 0) +
-      (results?.categories.length ?? 0) >
+      (results?.categories.length ?? 0) +
+      (results?.pages.length ?? 0) >
     0
 
   return (
@@ -199,6 +154,36 @@ export function CatalogSearchExperience({
             <p className="text-sm font-medium text-black/45">{results.products.length} results</p>
           </div>
           <CatalogGrid products={results.products} animateKey={`search:${results.query}`} />
+        </section>
+      ) : null}
+
+      {results?.pages.length ? (
+        <section className="space-y-5">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-black/45">
+              Pages
+            </p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-[-0.04em] text-black">
+              Direct page results
+            </h2>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {results.pages.map((page) => (
+              <Link
+                key={page.id}
+                href={page.href}
+                className="rounded-[28px] border border-black/10 bg-white/80 p-6 shadow-[0_18px_60px_rgba(0,0,0,0.05)] transition-transform duration-300 hover:-translate-y-1"
+              >
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-black/45">
+                  Page
+                </p>
+                <h3 className="mt-4 text-2xl font-semibold tracking-[-0.04em] text-black">
+                  {page.title}
+                </h3>
+                <p className="mt-3 text-sm leading-6 text-black/65">{page.description}</p>
+              </Link>
+            ))}
+          </div>
         </section>
       ) : null}
 

@@ -3,8 +3,6 @@ import { RouteReveal } from "@/components/storefront/route-reveal";
 import { RouteHero } from "@/components/storefront/route-hero";
 import { getCategories } from "@/lib/server/services/catalog-service";
 
-export const dynamic = "force-dynamic";
-
 export default async function CategoriesPage() {
   const categories = await getCategories();
 

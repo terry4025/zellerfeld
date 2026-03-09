@@ -5,6 +5,7 @@ import useEmblaCarousel from 'embla-carousel-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { WishlistButton } from '@/components/storefront/wishlist-button'
 import type { ProductSummary } from '@/lib/server/types'
 
 type ClassicStylesProps = {
@@ -72,6 +73,9 @@ export function ClassicStyles({ products }: ClassicStylesProps) {
                       </span>
                     </div>
                   )}
+                  <div className="absolute right-4 top-4 z-20">
+                    <WishlistButton productId={product.id} size="sm" />
+                  </div>
                 </div>
 
                 <div className="p-5 flex-1 flex flex-col justify-end bg-white relative z-20">

@@ -38,6 +38,7 @@ export default async function SearchPage({
       <section className="mx-auto max-w-[1600px] px-6 py-12 md:py-16">
         <RouteReveal>
           <CatalogSearchExperience
+            key={parsedQuery?.q ?? ""}
             initialQuery={parsedQuery?.q ?? ""}
             initialResults={initialResults}
             categories={categories}

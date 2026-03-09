@@ -1,5 +1,11 @@
 import { SubscriberStatus } from "@prisma/client";
 
+import { isDatabaseConfigured } from "@/lib/server/env";
+import {
+  createLocalSubscriber,
+  findLocalSubscriberByEmail,
+  resubscribeLocalSubscriber,
+} from "@/lib/server/local-store";
 import {
   createSubscriber,
   findSubscriberByEmail,
@@ -12,10 +18,16 @@ function normalizeEmail(email: string) {
 
 export async function subscribeToNewsletter(email: string, source = "footer") {
   const normalizedEmail = normalizeEmail(email);
-  const existingSubscriber = await findSubscriberByEmail(normalizedEmail);
+  const existingSubscriber = isDatabaseConfigured()
+    ? await findSubscriberByEmail(normalizedEmail)
+    : await findLocalSubscriberByEmail(normalizedEmail);
 
   if (!existingSubscriber) {
-    await createSubscriber(normalizedEmail, source);
+    if (isDatabaseConfigured()) {
+      await createSubscriber(normalizedEmail, source);
+    } else {
+      await createLocalSubscriber(normalizedEmail, source);
+    }
 
     return {
       success: true as const,
@@ -32,7 +44,11 @@ export async function subscribeToNewsletter(email: string, source = "footer") {
     };
   }
 
-  await resubscribeSubscriber(existingSubscriber.id, source);
+  if (isDatabaseConfigured()) {
+    await resubscribeSubscriber(existingSubscriber.id, source);
+  } else {
+    await resubscribeLocalSubscriber(existingSubscriber.id, source);
+  }
 
   return {
     success: true as const,

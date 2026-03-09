@@ -1,14 +1,13 @@
 'use client'
 
-import { FormEvent, startTransition, useEffect, useMemo, useState } from 'react'
+import { FormEvent, useEffect, useMemo, useState } from 'react'
 import { Loader2, LogOut, UserRound } from 'lucide-react'
-import { useRouter } from 'next/navigation'
 
+import { useStorefrontSession } from '@/components/storefront/wishlist-provider'
 import type { AccountUser } from '@/lib/server/types'
 
 type AccountExperienceProps = {
   initialUser: AccountUser | null
-  authAvailable: boolean
 }
 
 type SubmissionState =
@@ -16,8 +15,8 @@ type SubmissionState =
   | { type: 'success'; message: string }
   | { type: 'error'; message: string }
 
-export function AccountExperience({ initialUser, authAvailable }: AccountExperienceProps) {
-  const router = useRouter()
+export function AccountExperience({ initialUser }: AccountExperienceProps) {
+  const { refreshSession } = useStorefrontSession()
   const [user, setUser] = useState(initialUser)
   const [mode, setMode] = useState<'sign-in' | 'sign-up'>('sign-in')
   const [displayName, setDisplayName] = useState(initialUser?.displayName ?? '')
@@ -83,9 +82,7 @@ export function AccountExperience({ initialUser, authAvailable }: AccountExperie
         type: 'success',
         message: mode === 'sign-up' ? 'Account created and signed in.' : 'Signed in successfully.',
       })
-      startTransition(() => {
-        router.refresh()
-      })
+      void refreshSession()
     } catch (submitError) {
       setSubmissionState({
         type: 'error',
@@ -118,9 +115,7 @@ export function AccountExperience({ initialUser, authAvailable }: AccountExperie
 
       setUser(payload.user)
       setSubmissionState({ type: 'success', message: 'Profile saved.' })
-      startTransition(() => {
-        router.refresh()
-      })
+      void refreshSession()
     } catch (submitError) {
       setSubmissionState({
         type: 'error',
@@ -150,9 +145,7 @@ export function AccountExperience({ initialUser, authAvailable }: AccountExperie
       setEmail('')
       setPassword('')
       setSubmissionState({ type: 'success', message: 'Signed out.' })
-      startTransition(() => {
-        router.refresh()
-      })
+      void refreshSession()
     } catch (submitError) {
       setSubmissionState({
         type: 'error',
@@ -161,23 +154,6 @@ export function AccountExperience({ initialUser, authAvailable }: AccountExperie
     } finally {
       setIsSubmitting(false)
     }
-  }
-
-  if (!authAvailable) {
-    return (
-      <div className="rounded-[32px] border border-black/10 bg-white/80 p-8 shadow-[0_20px_80px_rgba(0,0,0,0.06)]">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-black/45">
-          Account unavailable
-        </p>
-        <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-black">
-          Account features need the database connection.
-        </h2>
-        <p className="mt-3 max-w-2xl text-base leading-7 text-black/65">
-          The storefront can still run on fallback catalog data, but sign-in and profile features
-          require a live database because they create users and sessions.
-        </p>
-      </div>
-    )
   }
 
   if (user) {
@@ -265,8 +241,8 @@ export function AccountExperience({ initialUser, authAvailable }: AccountExperie
           Sign in to keep your profile ready for future scan-based flows.
         </h2>
         <p className="mt-4 max-w-xl text-base leading-7 text-white/72">
-          This is a real account system backed by Prisma, password hashing, and cookie sessions. It
-          stays intentionally narrow for now: identity and profile only.
+          This is a real account system backed by secure password hashing, cookie sessions, and
+          persistent storage. It stays intentionally narrow for now: identity and profile only.
         </p>
       </div>
 

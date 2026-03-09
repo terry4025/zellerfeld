@@ -78,6 +78,7 @@ model Product {
   creator         Creator                 @relation(fields: [creatorId], references: [id], onDelete: Restrict)
   categories      ProductCategory[]
   collectionItems ProductCollectionItem[]
+  wishlistItems   WishlistItem[]
 
   @@index([creatorId])
   @@index([isPublished, sortOrder])
@@ -182,6 +183,7 @@ model User {
   updatedAt          DateTime            @updatedAt
   passwordCredential PasswordCredential?
   sessions           Session[]
+  wishlistItems      WishlistItem[]
 }
 
 model PasswordCredential {
@@ -202,4 +204,16 @@ model Session {
 
   @@index([userId])
   @@index([expiresAt])
+}
+
+model WishlistItem {
+  userId    String
+  productId String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([userId, productId])
+  @@index([productId])
+  @@index([createdAt])
 }

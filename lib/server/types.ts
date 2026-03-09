@@ -104,11 +104,19 @@ export type NewsletterSubscriptionResult = {
   email: string;
 };
 
+export type SearchPageResult = {
+  id: string;
+  title: string;
+  description: string;
+  href: string;
+};
+
 export type CatalogSearchResponse = {
   query: string;
   products: ProductSummary[];
   creators: CreatorSummary[];
   categories: CategorySummary[];
+  pages: SearchPageResult[];
   total: number;
 };
 
@@ -123,6 +131,16 @@ export type AccountUser = {
 export type AuthResponse = {
   success: true;
   user: AccountUser;
+};
+
+export type WishlistResponse = {
+  items: ProductSummary[];
+  productIds: string[];
+};
+
+export type StorefrontBootstrapResponse = {
+  user: AccountUser | null;
+  wishlistProductIds: string[];
 };
 
 export type AdminResponse = {
