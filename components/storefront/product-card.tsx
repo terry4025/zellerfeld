@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 
+import { shouldBypassImageOptimization } from "@/lib/shared/image-optimization";
 import { WishlistButton } from "@/components/storefront/wishlist-button";
 import type { ProductSummary } from "@/lib/server/types";
 import { cn } from "@/lib/utils";
@@ -43,6 +44,7 @@ export function ProductCard({ product, index, className }: ProductCardProps) {
             fill
             className="object-cover transition-transform duration-500 group-hover:scale-105"
             referrerPolicy="no-referrer"
+            unoptimized={shouldBypassImageOptimization(product.imagePath)}
           />
           {product.badge ? (
             <div className="absolute left-4 top-4 z-10">

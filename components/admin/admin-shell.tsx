@@ -38,8 +38,12 @@ function AdminGate() {
             Unlock the catalog control room.
           </h1>
           <p className="max-w-lg text-base leading-7 text-white/68">
-            Admin access is client-side for this phase. Enter the shared secret once per tab and
-            all admin requests will attach it through the existing `x-admin-secret` header.
+            Admin access now expects two checks in the same browser tab: a signed-in storefront
+            account plus the shared secret used for admin requests.
+          </p>
+          <p className="max-w-lg text-sm leading-6 text-white/48">
+            If `ADMIN_ALLOWED_EMAILS` is configured on the server, only those signed-in accounts
+            can unlock the CMS even when the secret is correct.
           </p>
         </div>
 

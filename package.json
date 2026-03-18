@@ -8,8 +8,8 @@
     "start": "node ./node_modules/next/dist/bin/next start",
     "lint": "node ./node_modules/eslint/bin/eslint.js .",
     "clean": "node ./node_modules/next/dist/bin/next clean",
-    "postinstall": "node ./node_modules/prisma/build/index.js generate",
-    "prisma:generate": "node ./node_modules/prisma/build/index.js generate",
+    "postinstall": "node scripts/generate-prisma.mjs",
+    "prisma:generate": "node scripts/generate-prisma.mjs",
     "prisma:validate": "node ./node_modules/prisma/build/index.js validate",
     "db:seed": "node prisma/seed.mjs"
   },

@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { shouldBypassImageOptimization } from '@/lib/shared/image-optimization'
 import type { CreatorSummary } from '@/lib/server/types'
 
 type SelectedCreatorsProps = {
@@ -33,6 +34,7 @@ export function SelectedCreators({ creators }: SelectedCreatorsProps) {
                 fill
                 className="object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
                 referrerPolicy="no-referrer"
+                unoptimized={shouldBypassImageOptimization(creator.avatarPath)}
               />
             </Link>
 
@@ -51,6 +53,7 @@ export function SelectedCreators({ creators }: SelectedCreatorsProps) {
                       fill
                       className="object-cover opacity-70 group-hover:opacity-100 transition-opacity"
                       referrerPolicy="no-referrer"
+                      unoptimized={shouldBypassImageOptimization(shoe.imagePath)}
                     />
                   </div>
                   <span className="text-sm font-medium text-gray-300 group-hover:text-white transition-colors uppercase tracking-wider">

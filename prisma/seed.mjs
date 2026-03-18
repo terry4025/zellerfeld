@@ -6,6 +6,7 @@ import {
   ProductStatus,
   SubscriberStatus,
 } from "@prisma/client";
+import { getProductAccentColors } from "../lib/shared/product-visuals.mjs";
 
 const prisma = new PrismaClient();
 
@@ -129,7 +130,6 @@ const products = [
     badge: "Sold Out",
     imagePath: "/images/Product Image Cards 2.png",
     logoImagePath: "https://picsum.photos/seed/logo-halo/100/100",
-    accentColors: ["#000000", "#0000FF", "#FF0000", "#FFFFFF"],
     categorySlugs: ["sneakers"],
     sortOrder: 2,
   },
@@ -448,7 +448,10 @@ const products = [
     categorySlugs: ["slides-mules"],
     sortOrder: 28,
   },
-];
+].map((product) => ({
+  ...product,
+  accentColors: getProductAccentColors(product.slug) ?? [],
+}));
 
 const collections = [
   {

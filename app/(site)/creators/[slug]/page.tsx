@@ -25,7 +25,7 @@ export default async function CreatorDetailPage({
         title={creator.name}
         description={
           creator.bio ??
-          "This creator profile is now a live destination connected to the backend catalog and homepage features."
+          "Explore the releases, material language, and overall point of view this creator brings into the printed-footwear catalog."
         }
         primaryCta={{ label: "Open creator view in shop", href: `/shop?creator=${creator.slug}` }}
         secondaryCta={{ label: "Browse all creators", href: "/creators" }}
@@ -36,7 +36,7 @@ export default async function CreatorDetailPage({
             {creator.designCount} published designs
           </span>
           <span className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-black/70">
-            Creator route backed by live data
+            Printed footwear collection
           </span>
         </div>
         <CatalogGrid

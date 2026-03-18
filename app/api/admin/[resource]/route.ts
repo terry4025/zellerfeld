@@ -11,7 +11,7 @@ export async function GET(
   context: { params: Promise<{ resource: string }> },
 ) {
   try {
-    assertAdminRequest(request);
+    await assertAdminRequest(request);
     const params = adminResourceSchema.parse((await context.params).resource);
     const data = await listAdminData(params);
     return NextResponse.json({ resource: params, data });
@@ -25,7 +25,7 @@ export async function POST(
   context: { params: Promise<{ resource: string }> },
 ) {
   try {
-    assertAdminRequest(request);
+    await assertAdminRequest(request);
     const resource = adminResourceSchema.parse((await context.params).resource);
     const payload = await readJsonBody(request);
     const data = await createAdminData(resource, payload);

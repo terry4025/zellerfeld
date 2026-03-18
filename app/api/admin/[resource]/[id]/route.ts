@@ -11,7 +11,7 @@ export async function GET(
   context: { params: Promise<{ resource: string; id: string }> },
 ) {
   try {
-    assertAdminRequest(request);
+    await assertAdminRequest(request);
     const params = await context.params;
     const resource = adminResourceSchema.parse(params.resource);
     const data = await getAdminData(resource, params.id);
@@ -26,7 +26,7 @@ export async function PUT(
   context: { params: Promise<{ resource: string; id: string }> },
 ) {
   try {
-    assertAdminRequest(request);
+    await assertAdminRequest(request);
     const params = await context.params;
     const resource = adminResourceSchema.parse(params.resource);
     const payload = await readJsonBody(request);
@@ -42,7 +42,7 @@ export async function DELETE(
   context: { params: Promise<{ resource: string; id: string }> },
 ) {
   try {
-    assertAdminRequest(request);
+    await assertAdminRequest(request);
     const params = await context.params;
     const resource = adminResourceSchema.parse(params.resource);
     const data = await deleteAdminData(resource, params.id);

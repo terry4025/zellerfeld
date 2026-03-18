@@ -22,6 +22,25 @@ export async function readSessionTokenFromCookies() {
   return cookieStore.get(sessionCookieName)?.value ?? null;
 }
 
+export function readSessionTokenFromRequest(request: Request) {
+  const cookieHeader = request.headers.get("cookie");
+
+  if (!cookieHeader) {
+    return null;
+  }
+
+  const cookieValue = cookieHeader
+    .split(";")
+    .map((entry) => entry.trim())
+    .find((entry) => entry.startsWith(`${sessionCookieName}=`));
+
+  if (!cookieValue) {
+    return null;
+  }
+
+  return decodeURIComponent(cookieValue.slice(sessionCookieName.length + 1));
+}
+
 export function attachSessionCookie(
   response: NextResponse,
   token: string,

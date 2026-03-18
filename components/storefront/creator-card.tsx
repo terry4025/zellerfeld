@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { shouldBypassImageOptimization } from "@/lib/shared/image-optimization";
 import type { CreatorSummary } from "@/lib/server/types";
 
 type CreatorCardProps = {
@@ -20,6 +21,7 @@ export function CreatorCard({ creator }: CreatorCardProps) {
           fill
           className="object-cover opacity-85 transition duration-500 group-hover:scale-105 group-hover:opacity-100"
           referrerPolicy="no-referrer"
+          unoptimized={shouldBypassImageOptimization(creator.avatarPath)}
         />
       </div>
       <div className="flex flex-1 flex-col gap-4 p-6">

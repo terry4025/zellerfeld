@@ -117,7 +117,7 @@ export function Header({ categories, collections, featuredProduct }: HeaderProps
         }}
       >
         <div
-          className="mx-auto flex min-h-[var(--site-header-height)] max-w-[1600px] items-center justify-between px-6 relative transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          className="mx-auto grid min-h-[var(--site-header-height)] max-w-[1600px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center px-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
           style={{
             transform: isVisible
               ? 'translate3d(0, 0px, 0) scale(1)'
@@ -125,7 +125,7 @@ export function Header({ categories, collections, featuredProduct }: HeaderProps
           }}
         >
           <div
-            className="flex items-center gap-2.5 transition-[transform,opacity,filter] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="flex min-w-0 items-center gap-2.5 justify-self-start transition-[transform,opacity,filter] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{
               opacity: isVisible ? 1 : 0,
               transform: isVisible ? 'translate3d(0, 0px, 0)' : 'translate3d(-18px, -10px, 0)',
@@ -151,12 +151,12 @@ export function Header({ categories, collections, featuredProduct }: HeaderProps
 
           <Link
             href="/"
-            className="absolute left-1/2 flex -translate-x-1/2 items-center gap-2 opacity-90 transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-100"
+            className="flex items-center justify-self-center gap-2 opacity-90 transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-100"
             style={{
               opacity: isVisible ? 0.9 : 0,
               transform: isVisible
-                ? 'translate3d(-50%, 0px, 0)'
-                : 'translate3d(-50%, -18px, 0) scale(0.96)',
+                ? 'translate3d(0, 0px, 0)'
+                : 'translate3d(0, -18px, 0) scale(0.96)',
               filter: isVisible ? 'blur(0px)' : 'blur(10px)',
               transitionDelay: isVisible ? '80ms' : '0ms',
             }}
@@ -168,7 +168,7 @@ export function Header({ categories, collections, featuredProduct }: HeaderProps
           </Link>
 
           <div
-            className="flex items-center gap-3 transition-[transform,opacity,filter] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="flex min-w-0 items-center gap-3 justify-self-end transition-[transform,opacity,filter] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{
               opacity: isVisible ? 1 : 0,
               transform: isVisible ? 'translate3d(0, 0px, 0)' : 'translate3d(18px, -10px, 0)',

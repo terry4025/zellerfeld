@@ -5,11 +5,21 @@ import useEmblaCarousel from 'embla-carousel-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+
 import { WishlistButton } from '@/components/storefront/wishlist-button'
+import { shouldBypassImageOptimization } from '@/lib/shared/image-optimization'
 import type { ProductSummary } from '@/lib/server/types'
 
 type Top10SliderProps = {
   products: ProductSummary[]
+}
+
+function getStatusTone(product: ProductSummary) {
+  if (product.status === 'SOLD_OUT') {
+    return 'border-white/15 bg-white/10 text-white'
+  }
+
+  return 'border-lime-300/30 bg-lime-300 text-black'
 }
 
 export function Top10Slider({ products }: Top10SliderProps) {
@@ -25,105 +35,164 @@ export function Top10Slider({ products }: Top10SliderProps) {
 
   if (!products.length) {
     return (
-      <section className="py-24 px-6 max-w-[1600px] mx-auto">
-        <h2 className="text-3xl font-medium mb-6">Top 10</h2>
+      <section className="mx-auto max-w-[1600px] px-6 py-24">
+        <h2 className="mb-6 text-3xl font-medium">Top 10</h2>
         <p className="text-gray-600">No catalog items are available yet.</p>
       </section>
     )
   }
 
   return (
-    <section className="py-24 px-6 max-w-[1600px] mx-auto">
-      <div className="flex items-center justify-between mb-12">
-        <h2 className="text-3xl font-medium">Top 10</h2>
-        <div className="flex gap-2">
-          <button
-            onClick={scrollPrev}
-            className="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition-colors"
-          >
-            <ChevronLeft size={24} />
-          </button>
-          <button
-            onClick={scrollNext}
-            className="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition-colors"
-          >
-            <ChevronRight size={24} />
-          </button>
-        </div>
-      </div>
+    <section className="mx-auto max-w-[1600px] px-6 py-24">
+      <div className="overflow-hidden rounded-[40px] border border-white/10 bg-[#050505] text-white shadow-[0_40px_120px_rgba(0,0,0,0.28)]">
+        <div className="grid gap-8 border-b border-white/10 px-6 py-8 md:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-white/45">
+              Ranked now
+            </p>
+            <h2 className="mt-4 text-4xl font-semibold tracking-[-0.06em] md:text-5xl">
+              Top 10
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-white/65 md:text-base">
+              This section now reads like a live leaderboard. It is built for the strongest
+              silhouettes in the catalog right now, with ranking, visual identity, and palette
+              cues doing more of the work than a generic product grid.
+            </p>
+          </div>
 
-      <div className="overflow-hidden" ref={emblaRef}>
-        <div className="flex gap-6">
-          {products.map((product, index) => (
-            <div key={product.id} className="flex-[0_0_100%] sm:flex-[0_0_50%] lg:flex-[0_0_25%] min-w-0">
-              <Link href={product.href} className="bg-white rounded-[24px] h-[400px] flex flex-col group cursor-pointer overflow-hidden shadow-sm hover:shadow-md transition-shadow relative">
-
-                <div className="relative w-full h-[65%] overflow-hidden bg-[#F5F5F5]">
-                  <div className="absolute -top-10 -left-6 text-[300px] font-bold text-black/[0.05] leading-none select-none z-0 pointer-events-none tracking-tighter">
-                    {index + 1}
-                  </div>
-
-                  <Image
-                    src={product.imagePath}
-                    alt={product.name}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500 z-10"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute top-4 left-4 z-20">
-                    <span className={`px-4 py-1.5 rounded-md text-[11px] font-black uppercase tracking-[0.15em] shadow-sm backdrop-blur-md ${product.badge === 'Sold Out'
-                        ? 'bg-black/60 text-white border border-white/20'
-                        : 'bg-[#C6FF00] text-black border border-black/10'
-                      }`}>
-                      {product.badge}
-                    </span>
-                  </div>
-                  <div className="absolute right-4 top-4 z-20">
-                    <WishlistButton productId={product.id} size="sm" />
-                  </div>
-                </div>
-
-                <div className="p-5 flex-1 flex flex-col justify-end bg-white relative z-20">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center font-bold text-sm overflow-hidden relative shrink-0">
-                      {product.logoImagePath ? (
-                        <Image src={product.logoImagePath} alt={product.brand} fill className="object-cover" referrerPolicy="no-referrer" />
-                      ) : (
-                        <span>{product.logoText ?? product.brand.slice(0, 1)}</span>
-                      )}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-bold text-lg leading-tight truncate">{product.name}</h3>
-                      <p className="text-sm text-gray-500 truncate">By {product.creatorName}</p>
-                      <p className="font-medium mt-1">{product.priceLabel}</p>
-                    </div>
-                  </div>
-
-                  {product.accentColors.length > 0 && (
-                    <div className="absolute bottom-6 right-6 flex gap-1">
-                      {product.accentColors.map((color, i) => (
-                        <div
-                          key={i}
-                          className="w-4 h-4 rounded-full border border-gray-300 shadow-sm"
-                          style={{ backgroundColor: color }}
-                        />
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </Link>
+          <div className="flex items-center justify-between gap-4 lg:justify-end">
+            <div className="grid grid-cols-2 gap-3 text-sm text-white/62 sm:max-w-[320px]">
+              <div className="rounded-[22px] border border-white/10 bg-white/5 px-4 py-4">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/40">
+                  Read
+                </p>
+                <p className="mt-2 leading-6">Ranking-first, darker, sharper, less like a storefront rail.</p>
+              </div>
+              <div className="rounded-[22px] border border-white/10 bg-white/5 px-4 py-4">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/40">
+                  Focus
+                </p>
+                <p className="mt-2 leading-6">The most dominant products get the strongest visual presence.</p>
+              </div>
             </div>
-          ))}
-        </div>
-      </div>
 
-      <div className="mt-12 flex justify-center">
-        <Link
-          href="/shop?collection=top-10"
-          className="bg-white border border-gray-200 hover:border-gray-300 text-black px-12 py-4 rounded-full font-bold transition-all shadow-sm hover:shadow-md w-full max-w-md text-center"
-        >
-          See All
-        </Link>
+            <div className="flex gap-2">
+              <button
+                onClick={scrollPrev}
+                className="flex h-12 w-12 items-center justify-center rounded-full border border-white/12 bg-white/5 transition-colors hover:bg-white hover:text-black"
+                aria-label="Previous ranked products"
+              >
+                <ChevronLeft size={22} />
+              </button>
+              <button
+                onClick={scrollNext}
+                className="flex h-12 w-12 items-center justify-center rounded-full border border-white/12 bg-white/5 transition-colors hover:bg-white hover:text-black"
+                aria-label="Next ranked products"
+              >
+                <ChevronRight size={22} />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="overflow-hidden px-6 py-6 md:px-8 md:py-8" ref={emblaRef}>
+          <div className="flex gap-5">
+            {products.map((product, index) => (
+              <div
+                key={product.id}
+                className="min-w-0 flex-[0_0_88%] sm:flex-[0_0_52%] xl:flex-[0_0_33%]"
+              >
+                <Link
+                  href={product.href}
+                  className="group block h-full overflow-hidden rounded-[32px] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03))] transition-all duration-300 hover:border-white/18 hover:bg-[linear-gradient(180deg,rgba(255,255,255,0.12),rgba(255,255,255,0.04))]"
+                >
+                  <div className="relative min-h-[440px]">
+                    <div
+                      className="absolute inset-x-0 top-0 h-52 opacity-90 blur-3xl"
+                      style={{
+                        background: `radial-gradient(circle at top, ${product.accentColors[0] ?? '#7f7f7f'}88, transparent 68%)`,
+                      }}
+                    />
+
+                    <div className="relative flex items-start justify-between px-5 pt-5">
+                      <div className="rounded-full border border-white/12 bg-white/8 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/72">
+                        Rank {String(index + 1).padStart(2, '0')}
+                      </div>
+                      <WishlistButton productId={product.id} size="sm" />
+                    </div>
+
+                    <div className="relative flex justify-center px-6 pb-2 pt-4">
+                      <div className="absolute left-5 top-2 text-[140px] font-semibold leading-none tracking-[-0.1em] text-white/[0.06]">
+                        {String(index + 1).padStart(2, '0')}
+                      </div>
+                      <div className="relative h-[240px] w-full max-w-[360px]">
+                        <Image
+                          src={product.imagePath}
+                          alt={product.name}
+                          fill
+                          className="object-contain transition-transform duration-500 group-hover:scale-[1.04]"
+                          referrerPolicy="no-referrer"
+                          unoptimized={shouldBypassImageOptimization(product.imagePath)}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="relative mt-2 border-t border-white/10 bg-black/24 px-5 py-5">
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="min-w-0">
+                          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/42">
+                            {product.brand}
+                          </p>
+                          <h3 className="mt-2 truncate text-2xl font-semibold tracking-[-0.05em] text-white">
+                            {product.name}
+                          </h3>
+                          <p className="mt-2 truncate text-sm text-white/58">
+                            By {product.creatorName}
+                          </p>
+                        </div>
+                        <div className="shrink-0 rounded-[18px] border border-white/10 bg-white/6 px-3 py-2 text-right">
+                          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/40">
+                            Price
+                          </p>
+                          <p className="mt-1 text-sm font-semibold text-white">{product.priceLabel}</p>
+                        </div>
+                      </div>
+
+                      <div className="mt-5 flex items-center justify-between gap-4">
+                        <span
+                          className={`inline-flex rounded-full border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] ${getStatusTone(product)}`}
+                        >
+                          {product.badge ?? product.status.replaceAll('_', ' ')}
+                        </span>
+
+                        {product.accentColors.length > 0 ? (
+                          <div className="flex items-center gap-1.5">
+                            {product.accentColors.slice(0, 4).map((color) => (
+                              <span
+                                key={`${product.id}-${color}`}
+                                className="h-4 w-4 rounded-full border border-white/18 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]"
+                                style={{ backgroundColor: color }}
+                              />
+                            ))}
+                          </div>
+                        ) : null}
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="border-t border-white/10 px-6 py-6 md:px-8">
+          <Link
+            href="/shop?collection=top-10"
+            className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/14 bg-white px-7 py-3 text-sm font-semibold text-black transition-colors hover:bg-white/88"
+          >
+            Browse the ranked set
+          </Link>
+        </div>
       </div>
     </section>
   )

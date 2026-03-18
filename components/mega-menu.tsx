@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ChevronRight, Footprints } from 'lucide-react'
 
+import { shouldBypassImageOptimization } from '@/lib/shared/image-optimization'
 import type { CategorySummary, ProductSummary } from '@/lib/server/types'
 import type { CollectionKindValue } from '@/lib/shared/catalog'
 
@@ -168,6 +169,7 @@ export function MegaMenu({ onClose, categories, collections, featuredProduct }: 
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   referrerPolicy="no-referrer"
+                  unoptimized={shouldBypassImageOptimization(featuredProduct.imagePath)}
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.04),rgba(0,0,0,0.5))]" />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-5 p-6 text-white">

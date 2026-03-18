@@ -10,6 +10,7 @@ import type {
   TestimonialDto,
 } from "@/lib/server/types";
 import type { CollectionKindValue } from "@/lib/server/constants";
+import { getProductAccentColors } from "@/lib/shared/product-visuals.mjs";
 
 type InternalProduct = {
   slug: string;
@@ -81,7 +82,7 @@ function createProduct(args: {
     imagePath: args.imagePath,
     logoText: args.logoText ?? null,
     logoImagePath: args.logoImagePath ?? null,
-    accentColors: args.accentColors ?? [],
+    accentColors: args.accentColors ?? getProductAccentColors(args.slug) ?? [],
     href: `/products/${args.slug}`,
     categories: args.categorySlugs.map((slug) => categoryRef[slug]),
   };
@@ -118,7 +119,6 @@ const allProducts = [
     badge: "Sold Out",
     imagePath: "/images/Product Image Cards 2.png",
     logoImagePath: "https://picsum.photos/seed/logo-halo/100/100",
-    accentColors: ["#000000", "#0000FF", "#FF0000", "#FFFFFF"],
     categorySlugs: ["sneakers"],
   }),
   createProduct({

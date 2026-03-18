@@ -29,7 +29,7 @@ export default async function CategoryDetailPage({
       <RouteHero
         eyebrow="Category"
         title={category.name}
-        description={`A live view of products tagged under ${category.name.toLowerCase()}, driven by the same backend filter used in the shop.`}
+        description={`Browse the current ${category.name.toLowerCase()} selection in one focused view, with every published pair gathered into a cleaner category story.`}
         primaryCta={{ label: "Open filtered shop view", href: `/shop?category=${category.slug}` }}
         secondaryCta={{ label: "Browse all categories", href: "/categories" }}
       />
@@ -38,7 +38,7 @@ export default async function CategoryDetailPage({
           <CatalogGrid
             products={products.items}
             emptyTitle={`No ${category.name.toLowerCase()} are published right now.`}
-            emptyDescription="This category route is connected correctly, but it does not have any published products yet."
+            emptyDescription="This category is ready, but there are no live releases in it at the moment."
             emptyAction={{ label: "Browse the full catalog", href: "/shop" }}
           />
         </section>

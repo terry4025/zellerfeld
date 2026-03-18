@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { shouldBypassImageOptimization } from '@/lib/shared/image-optimization'
 
 export function CommunityCTA() {
   return (
@@ -10,6 +11,7 @@ export function CommunityCTA() {
         fill
         className="object-cover opacity-60"
         referrerPolicy="no-referrer"
+        unoptimized={shouldBypassImageOptimization("/images/Community CTA (Section 10 크리에이터 메인 이미지).png")}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20" />
 

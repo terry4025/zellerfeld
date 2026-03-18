@@ -6,6 +6,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { WishlistButton } from '@/components/storefront/wishlist-button'
+import { shouldBypassImageOptimization } from '@/lib/shared/image-optimization'
 import type { ProductSummary } from '@/lib/server/types'
 
 type ClassicStylesProps = {
@@ -65,6 +66,7 @@ export function ClassicStyles({ products }: ClassicStylesProps) {
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500 z-10"
                     referrerPolicy="no-referrer"
+                    unoptimized={shouldBypassImageOptimization(product.imagePath)}
                   />
                   {product.badge && (
                     <div className="absolute top-4 left-4 z-20">

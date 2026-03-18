@@ -18,10 +18,10 @@ export const infoPages: Record<string, InfoPageContent> = {
     eyebrow: "Support",
     title: "Find answers before your next drop.",
     description:
-      "Everything the current experience can explain about fitting, care, shipping, and how to navigate the printed-footwear workflow.",
+      "A cleaner guide to fit, care, shipping expectations, and the easiest next steps inside the Zellerfeld experience.",
     body: [
-      "The current storefront is intentionally non-transactional, so support starts with clarity. Use the catalog to discover collections, creator pages to understand the design context, and the FAQ to answer the most common questions about fit and material.",
-      "If you want release updates, product availability alerts, or onboarding details for future commerce features, subscribe through the newsletter forms placed across the site.",
+      "Start here if you want the quickest path to understanding how printed footwear feels, how to care for it, and where to go when you are comparing categories or creators.",
+      "If a pair catches your attention, use the product pages and newsletter sign-up points across the site to stay close to release updates, restocks, and future drop announcements.",
     ],
     highlights: ["FAQ-backed guidance", "Shipping and care notes", "Newsletter-based updates"],
     primaryCta: { label: "Read the FAQ", href: "/#faq" },
@@ -31,10 +31,10 @@ export const infoPages: Record<string, InfoPageContent> = {
     eyebrow: "Contact",
     title: "Talk to the team shaping the next generation of footwear.",
     description:
-      "Use this route as the central handoff for design questions, product feedback, and collaboration inquiries while the full support stack is still being built.",
+      "The best starting point for product questions, creator interest, and broader conversations around printed footwear.",
     body: [
-      "The fastest path today is through the newsletter and creator community entry points. Those flows already exist in the current application and keep the experience within the available backend scope.",
-      "For collaboration or creator participation, the product encourages visitors to move through the submit-design and scan-your-feet flows first so the conversation starts with concrete intent.",
+      "For general questions, the quickest route is still through the live sign-up and community entry points already built into the site. They keep you close to updates without adding friction.",
+      "If you want to collaborate, submit a design, or understand the scanning process before a future launch, start with the dedicated creator and fit pages so the conversation begins with clear intent.",
     ],
     highlights: ["Creator collaborations", "Product feedback", "Support routing"],
     primaryCta: { label: "Submit your design", href: "/submit-design" },
@@ -44,10 +44,10 @@ export const infoPages: Record<string, InfoPageContent> = {
     eyebrow: "Careers",
     title: "Join the teams building future-native footwear.",
     description:
-      "This placeholder route keeps the careers entry point alive without inventing a backend that does not yet exist.",
+      "A simple home for people who want to keep up with future roles across design, engineering, and creative operations.",
     body: [
-      "The live product focus is on catalog exploration, creator storytelling, and operational content management. Hiring and application workflows are intentionally left outside this version.",
-      "Use this page as a branded holding area that keeps the experience coherent and lets interested visitors stay close through community and newsletter channels.",
+      "Zellerfeld sits at the intersection of product design, additive manufacturing, brand, and software. That means future opportunities will likely span multiple disciplines rather than one narrow hiring lane.",
+      "Until role pages open up, the most useful move is to stay close through the community and newsletter so you hear about new openings as the team grows.",
     ],
     highlights: ["Engineering and design talent", "Community-first recruiting", "No broken nav paths"],
     primaryCta: { label: "Join the community", href: "/#community" },
@@ -57,10 +57,10 @@ export const infoPages: Record<string, InfoPageContent> = {
     eyebrow: "Legal",
     title: "Terms for using the current storefront experience.",
     description:
-      "This route stands in for full legal copy while keeping the footer and newsletter consent language connected to a real page.",
+      "A short overview of how this storefront experience is intended to be used right now.",
     body: [
-      "The application currently offers browsing, creator discovery, newsletter subscription, account access, wishlist persistence, and admin-managed catalog content. It does not process orders, payments, or account-based purchases in this phase.",
-      "Any future transactional behavior should replace this placeholder with policy text that matches the final commerce implementation.",
+      "This site currently focuses on browsing, creator discovery, account access, wishlist saving, and newsletter sign-ups. Those are the main actions visitors can expect today.",
+      "As the storefront expands into a fuller buying journey, the legal details here should grow with it so the experience stays clear and accurate.",
     ],
     highlights: ["Account and wishlist support", "Newsletter consent", "No order processing in v1"],
     primaryCta: { label: "Read privacy overview", href: "/privacy" },
@@ -69,22 +69,22 @@ export const infoPages: Record<string, InfoPageContent> = {
     eyebrow: "Legal",
     title: "Privacy posture for the current product phase.",
     description:
-      "The live data flows here are intentionally narrow: newsletter submission, account sessions, wishlist persistence, and secret-gated admin requests.",
+      "A plain-language summary of the data flows currently visible in the Zellerfeld storefront.",
     body: [
-      "The main user-submitted data paths today are newsletter subscription plus basic account and wishlist storage. Those flows work against the database when configured and fall back to local persistent storage when the site runs standalone.",
-      "Admin access is still protected by a shared secret in this phase. As the product moves beyond the current lightweight account model, this route should evolve alongside the authentication and authorization stack.",
+      "The main personal data surfaces here are newsletter sign-up, lightweight account access, and wishlist storage. Those are the areas visitors interact with most directly today.",
+      "As the product grows into a more complete shopping journey, the privacy language should expand alongside new features so expectations remain clear at every step.",
     ],
-    highlights: ["Newsletter email storage", "Account and wishlist persistence", "Secret-gated admin access"],
+    highlights: ["Newsletter email storage", "Account and wishlist persistence", "Signed admin access"],
     primaryCta: { label: "View support guidance", href: "/help-center" },
   },
   "shipping-info": {
     eyebrow: "Logistics",
     title: "Shipping guidance for a product that is still pre-commerce.",
     description:
-      "This placeholder keeps the footer and support flows coherent while checkout and order systems remain explicitly out of scope.",
+      "What visitors should expect around shipping and delivery timing while the storefront remains focused on discovery and launch updates.",
     body: [
-      "The current implementation is designed to showcase products, creators, category structure, and lightweight account state. It does not yet calculate shipping rates, track orders, or handle returns through software.",
-      "Use this route to explain the product state clearly and direct visitors to FAQ or newsletter flows rather than pretending order infrastructure exists.",
+      "This experience is built around product discovery, creator storytelling, and release interest rather than a fully expanded shipping workflow. That means checkout-specific logistics are still intentionally light.",
+      "If you want the earliest notice when a pair becomes available or when new release information lands, the best move is to follow the product pages and join the drop or newsletter lists.",
     ],
     highlights: ["No checkout yet", "No shipment tracking yet", "Clear customer expectation setting"],
     primaryCta: { label: "Browse the catalog", href: "/shop" },
@@ -94,10 +94,10 @@ export const infoPages: Record<string, InfoPageContent> = {
     eyebrow: "Creators",
     title: "Bring your footwear idea into the printed future.",
     description:
-      "This route turns a dead navigation item into a coherent creator acquisition page using the current frontend and newsletter infrastructure.",
+      "A clearer starting point for creators who want to shape their own footwear concepts with Zellerfeld.",
     body: [
-      "The current product already supports creator storytelling and community positioning. This page extends that by explaining what a strong submission looks like and where creators should go next.",
-      "Until a dedicated application backend exists, the call to action stays intentionally lightweight: learn the workflow, scan your feet, and subscribe for collaboration updates.",
+      "Strong submissions usually begin with a clear point of view: what the silhouette should feel like, who it is for, and why it deserves to exist as a printed object rather than a standard shoe.",
+      "Use this page to move into the creator flow, understand how scanning fits into the process, and stay close to future collaboration updates.",
     ],
     highlights: ["Creator-first positioning", "Design workflow guidance", "Reusable newsletter CTA"],
     primaryCta: { label: "Scan your feet", href: "/scan-your-feet" },
@@ -107,10 +107,10 @@ export const infoPages: Record<string, InfoPageContent> = {
     eyebrow: "Fit",
     title: "Scanning is the bridge between design and made-for-you comfort.",
     description:
-      "This page reframes the missing purchase flow into a clear pre-commerce action: understand the scan process and get ready for personalized footwear.",
+      "A clearer explanation of why scanning matters and how it connects the digital design process to a more personal fit.",
     body: [
-      "The current product can store account identity and wishlist state, but it does not yet ingest scan files or connect scans to production workflows. This route focuses on education instead of pretending the flow is completed end to end.",
-      "It explains the value of scanning, connects the action to comfort and fit, and gives users a path to stay informed while scan-enabled flows remain out of scope.",
+      "Scanning helps turn an expressive piece of footwear into something that also feels personal underfoot. It is the step that links design ambition to comfort and repeatable fit.",
+      "If you are exploring the catalog today, use this page to understand the value of the scan first, then stay close to future releases and fit-related updates through the live sign-up flows.",
     ],
     highlights: ["Fit education", "Account-ready but scan-light", "Newsletter fallback"],
     primaryCta: { label: "Browse the catalog", href: "/shop" },
@@ -120,10 +120,10 @@ export const infoPages: Record<string, InfoPageContent> = {
     eyebrow: "Drops",
     title: "Gift cards are coming after the core storefront solidifies.",
     description:
-      "This route preserves the nav structure without implying that unsupported purchase infrastructure already exists.",
+      "A quick note on where gift cards fit into the broader rollout of the Zellerfeld storefront.",
     body: [
-      "Gift cards depend on the same systems as payments, order history, and fulfillment. Those are intentionally not part of the current backend scope.",
-      "For now, use the page to keep the information architecture stable and redirect users toward live catalog and community experiences.",
+      "Gift cards make the most sense once the full purchase and fulfillment flow is ready to support them. Until then, the focus stays on discovery, creator storytelling, and release interest.",
+      "If you are looking for something to share right now, browsing the live catalog and following upcoming drops is still the best way to stay involved.",
     ],
     highlights: ["Future commerce surface", "No fake checkout", "Preserved information architecture"],
     primaryCta: { label: "Browse live products", href: "/shop" },

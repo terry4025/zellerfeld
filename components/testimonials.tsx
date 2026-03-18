@@ -6,6 +6,7 @@ import { Star } from 'lucide-react'
 import type { Swiper as SwiperInstance } from 'swiper'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { EffectCoverflow, Pagination } from 'swiper/modules'
+import { shouldBypassImageOptimization } from '@/lib/shared/image-optimization'
 import type { TestimonialDto } from '@/lib/server/types'
 
 import 'swiper/css'
@@ -118,6 +119,7 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
                   fill
                   className="object-cover"
                   referrerPolicy="no-referrer"
+                  unoptimized={shouldBypassImageOptimization(testimonial.imagePath)}
                 />
                 <div className="absolute inset-0 bg-black/30" /> {/* Darken overlay for texture */}
 
